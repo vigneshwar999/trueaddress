@@ -53,8 +53,9 @@ a proof came from.
 - A large public HTML page (220 KB) can be attested with `mpctls` on the native backend.
 - The SDK's HTML parsing returns the raw HTML of the matched element, so one row can carry
   both the label (chain name) and the address. The meaning is in the proof, not added by us.
-- The native parser does **not** accept the XPath the SDK's own JS helper (jsdom) accepts.
-  Parentheses and `normalize-space()` failed. An id-anchored path with index steps worked.
+- The native parser rejected one XPath that the SDK's own JS helper (jsdom) accepts. That one
+  expression had both parentheses and `normalize-space()`; the error text stops at `(`, and
+  which part caused it was not isolated. An id-anchored path with index steps worked.
   Primus's `web-template-capture` skill recommends that style.
 
 ### Not tested yet
@@ -70,7 +71,7 @@ a proof came from.
   installed by ordinary users without MetaMask's allowlist is not confirmed. Plan a web
   "check before you send" page that needs no install; the Snap is an extra.
 
-### TLS cipher match (16 Dec, openssl, not an attestation)
+### TLS cipher match (openssl, not an attestation; 16 Dec, Gate and KuCoin 17 Dec)
 
 Primus supports TLS 1.2 `ECDHE-RSA-AES128-GCM-SHA256` and `ECDHE-ECDSA-AES128-GCM-SHA256`.
 Match: developers.circle.com, tether.to, aave.com, chain.link, docs.base.org, www.binance.com,
@@ -84,4 +85,9 @@ app.uniswap.org.
 2. **The registry derives trust onchain.** For each source it pins the allowed URL and parse
    path. A proof whose `request.url` or path differ is rejected. Otherwise anyone could attest
    a different element or page and label it as they like.
-3. **Results are dated.** A proof says what the page showed at that time. Show its age.
+3. **Check the label inside the proof.** The working path ends in `tr[6]`. If Circle adds a
+   row above Base, the same pinned path returns another chain's row and the proof still
+   verifies. So the registry must read the chain name out of the attested row and require an
+   exact cell match (`Base`, not a substring, so `Base Sepolia` cannot pass as `Base`).
+   Pinning URL and path is not enough on its own.
+4. **Results are dated.** A proof says what the page showed at that time. Show its age.
