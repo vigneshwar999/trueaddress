@@ -39,11 +39,12 @@ contract's own `verifyTaskResult` view accepts the result read back with `queryT
 | 2 | Circle USDC address page (HTML, 220 KB), XPath `(//table)[1]//tr[td[1][normalize-space()='Base']]` | **FAIL**: native parser error 30005 `ParseHtmlError [Find] can not find data by (`; fee paid, no result | `0xd505be6b…0de4a` | 77 s | ~0.00001 (not measured) |
 | 3 | Same page, XPath `//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[6]` | **PASS**: the whole row, chain name `Base` and address `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | `0xe1737266…9b26c` | 113 s (attest 104 s) | 0.0000119 |
 
-| 4 | Same page, row picked by label: `…/table[1]/tbody[1]/tr[td='Base']` (only `tr[6]` changed) | **INCONCLUSIVE**: native error `10003 PrimusServerNetworkError recv websocket header error` talking to the attestor; the path was never tested. Task left in status 0 (INIT) | `0x42b21fdf…e1c33` | 149 s | 0.0000118 |
+| 4 | Same page, row picked by label: `…/table[1]/tbody[1]/tr[td='Base']` (only `tr[6]` changed) | **INCONCLUSIVE**: native error `10003 PrimusServerNetworkError recv websocket header error` during attestation, 148 s in (later than run 2's parse error at 77 s). Unknown whether the parser reached the path. `queryTask` shows status 0 (INIT) and an empty result entry (zero attestor, no data) | `0x42b21fdf…e1c33` | 149 s | 0.0000118 |
 
-Run 4 happened while the WSL network was slow: two earlier tries that day stopped before
-submitting (ethers `NETWORK_ERROR`; Node's IPv4/IPv6 choice timed out, fixed for the run with
-`NODE_OPTIONS=--network-family-autoselection-attempt-timeout=3000`). No fee was paid for those.
+Before run 4, two tries stopped before submitting: ethers `NETWORK_ERROR`, because Node's
+IPv4/IPv6 selection timed out (curl from the same WSL worked). Fixed for the run with
+`NODE_OPTIONS=--network-family-autoselection-attempt-timeout=3000`. No fee was paid for those
+(balance unchanged). A link between that and run 4's 10003 error is not established.
 
 Report transaction for #3: `0x2d113b4d20e9d66f541d9a357d47c443367f8902f68ee01381a9894850bf2923`.
 Attestor `0x0de886e31723e64aa72e51977b14475fb66a9f72`.
@@ -67,7 +68,7 @@ a proof came from.
 ### Not tested yet
 
 - Selecting the row by its label (`tr[td='Base']`) in the native parser. Run 4 failed on a
-  network error before the path was used. Until that passes, the registry depends on the
+  network error; whether the parser reached the path is unknown. Until that passes, the registry depends on the
   position path plus the exact label check (rule 3).
 
 - `proxytls` mode on the same page (only `mpctls` was run).

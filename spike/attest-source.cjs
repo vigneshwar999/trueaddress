@@ -9,6 +9,9 @@
  *                PRIMUS_ALGORITHM_BACKEND, PRIMUS_APP_NAME (values are never printed)
  *     sdkAnchor: a package.json whose node_modules contain @primuslabs/network-core-sdk and ethers v5
  *
+ * If Node times out reaching the RPC (seen in WSL), run with
+ *   NODE_OPTIONS=--network-family-autoselection-attempt-timeout=3000
+ *
  * LIVE: submits one task on the chain in CHAIN_ID and pays its fee. Base Sepolia only.
  */
 const fs = require("node:fs");

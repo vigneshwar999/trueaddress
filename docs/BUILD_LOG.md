@@ -15,8 +15,8 @@
    in the native log line.
 3. The SDK adds `Accept-Encoding: identity` to every request (`assembly_params.js`). The
    Circle page came back uncompressed in our one run; other servers not checked.
-4. **A network error after `submitTask` still costs the fee, and the task stays INIT.**
+4. **A network error during attestation still costs the fee, and the task stays INIT.**
    Run 4 hit `10003 PrimusServerNetworkError recv websocket header error`; the caller again
    got only `Undefined error. Please try again later.` (code 0). The task is left at status 0.
    Feedback: return the native error code to the caller, and say in the docs whether a task
-   left INIT after a client-side failure can be retried or refunded.
+   left INIT after such a failure can be retried or refunded.

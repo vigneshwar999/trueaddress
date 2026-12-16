@@ -11,7 +11,7 @@ task contract and kept onchain.
 
 | Part | State |
 |---|---|
-| Live attestation of Circle's page (USDC on Base row) on Base Sepolia | Works: passed 1 of 2 tries, see `docs/RESEARCH.md` |
+| Live attestation of Circle's page (USDC on Base row) on Base Sepolia | Works: 3 tries, 1 pass, 1 XPath error, 1 network error (see `docs/RESEARCH.md`) |
 | Live attestation of a keyless JSON source (Gate) | Works: 1 run |
 | Registry contract | Not built |
 | Web "check before you send" page | Not built |
