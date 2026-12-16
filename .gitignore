@@ -1,0 +1,27 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# local data and indexes
+data/
+*.sqlite
+*.sqlite-journal
+*.db
+
+# build output and dependencies
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.vercel/
+
+# editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

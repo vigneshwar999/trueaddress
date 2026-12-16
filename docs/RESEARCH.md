@@ -1,0 +1,87 @@
+# TrueAddress research notes
+
+## The problem
+
+People copy the wrong address. Address poisoning sends a look-alike address into your
+history, and fake token contracts copy a real token's name. A wallet cannot tell you
+whether `0x8335…2913` really is "USDC on Base" according to Circle. Today that check
+depends on a list someone else keeps: token lists, explorer labels, scam blacklists.
+
+TrueAddress makes the check come from the project's own website. A Primus zkTLS
+attestation proves that a given HTTPS page (for example Circle's USDC address page)
+showed a given address for a given chain at a given time. The proof is checked by the
+Primus task contract and kept onchain, so anyone can re-check it.
+
+## Nearest existing work (checked 16–17 Dec 2026)
+
+| Work | What it does | Difference |
+|---|---|---|
+| ERC-7529 (Draft) | Domain owner publishes a DNS TXT record; contract keeps a `domains` list | Needs each project to opt in; trusts DNS |
+| ENS DNSSEC import | Domain owner proves a DNS name | Needs the domain owner to act |
+| Token lists, explorer labels | Curated lists | Trust the curator, not the project |
+| handleseal, handledrop (Primus builders) | Social handle ↔ wallet links | About people's handles, not project contract addresses |
+
+No product that proves contract addresses from a project's own website with zkTLS was
+found in these sources (GitHub, web search, Primus builder repos) as of 17 Dec 2026.
+That is "none found", not "first ever".
+
+## Spike: live attestations on Base Sepolia, 17 Dec 2026
+
+Script: `spike/attest-source.cjs`. Runs from WSL Ubuntu with the Primus native backend,
+`mpctls`, Network Core SDK 0.1.19, task contract `0xC02234058caEaA9416506eABf6Ef3122fCA939E8`.
+Pass means all three hold: the attested `data` contains the expected address,
+`verifyAndPollTaskResult` finds the onchain result with identical `data`, and the
+contract's own `verifyTaskResult` view accepts the result read back with `queryTask`.
+
+| # | Source | Result | Task id | Time | Cost (test ETH) |
+|---|---|---|---|---|---|
+| 1 | Gate `api/v4/spot/currencies/USDT` (JSON, 3.9 KB, no key) | **PASS**: `chain0_addr` = USDT on Ethereum `0xdAC1…1ec7` | `0xb6ebaae6…7bafa` | 28 s | 0.0000119 |
+| 2 | Circle USDC address page (HTML, 220 KB), XPath `(//table)[1]//tr[td[1][normalize-space()='Base']]` | **FAIL**: native parser error 30005 `ParseHtmlError [Find] can not find data by (`; fee paid, no result | `0xd505be6b…0de4a` | 77 s | ~0.00001 (not measured) |
+| 3 | Same page, XPath `//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[6]` | **PASS**: the whole row, chain name `Base` and address `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | `0xe1737266…9b26c` | 113 s (attest 104 s) | 0.0000119 |
+
+Report transaction for #3: `0x2d113b4d20e9d66f541d9a357d47c443367f8902f68ee01381a9894850bf2923`.
+Attestor `0x0de886e31723e64aa72e51977b14475fb66a9f72`.
+
+Read back with `queryTask`: each result stores `request.url` and the parse path
+(`responseResolve`), for example
+`https://developers.circle.com/stablecoins/usdc-contract-addresses` and the XPath above
+with a trailing `?` added by the SDK. So a contract can check which page and which element
+a proof came from.
+
+### What this shows
+
+- A large public HTML page (220 KB) can be attested with `mpctls` on the native backend.
+- The SDK's HTML parsing returns the raw HTML of the matched element, so one row can carry
+  both the label (chain name) and the address. The meaning is in the proof, not added by us.
+- The native parser does **not** accept the XPath the SDK's own JS helper (jsdom) accepts.
+  Parentheses and `normalize-space()` failed. An id-anchored path with index steps worked.
+  Primus's `web-template-capture` skill recommends that style.
+
+### Not tested yet
+
+- `proxytls` mode on the same page (only `mpctls` was run).
+- Other sources: Tether, Aave, Chainlink pages. TLS cipher match only (see below), never attested.
+- How often Circle's page layout changes. An index path breaks when rows are added above
+  "Base" (`tr[6]`). Needs a check before each attestation and a re-derive step.
+- Mainnet Base. All runs were Base Sepolia.
+- A MetaMask Snap in the normal (non-Flask) extension. MetaMask docs show a Snap can show
+  a warning before a transaction is confirmed
+  (https://docs.metamask.io/snaps/features/transaction-insights). Whether a new Snap can be
+  installed by ordinary users without MetaMask's allowlist is not confirmed. Plan a web
+  "check before you send" page that needs no install; the Snap is an extra.
+
+### TLS cipher match (16 Dec, openssl, not an attestation)
+
+Primus supports TLS 1.2 `ECDHE-RSA-AES128-GCM-SHA256` and `ECDHE-ECDSA-AES128-GCM-SHA256`.
+Match: developers.circle.com, tether.to, aave.com, chain.link, docs.base.org, www.binance.com,
+docs.arbitrum.io, docs.lido.fi, api.gateio.ws, api.kucoin.com. No match: docs.uniswap.org,
+app.uniswap.org.
+
+## Design rules from the spike
+
+1. **Bind the meaning to the proof.** Attest an element that holds both the chain name and
+   the address. Never trust a label that only we add.
+2. **The registry derives trust onchain.** For each source it pins the allowed URL and parse
+   path. A proof whose `request.url` or path differ is rejected. Otherwise anyone could attest
+   a different element or page and label it as they like.
+3. **Results are dated.** A proof says what the page showed at that time. Show its age.

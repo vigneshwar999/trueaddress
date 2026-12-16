@@ -1,0 +1,16 @@
+# Build log and Primus docs feedback
+
+## 17 Dec 2026: first live attestations
+
+1. **The native HTML parser accepts less XPath than the SDK's JS helper.**
+   `getRawHtmlByXPath` in `network-core-sdk/dist/utils.js` uses jsdom, which accepted
+   `(//table)[1]//tr[td[1][normalize-space()='Base']]`. The native attestation failed on it
+   with `30005 ParseHtmlError [Find] can not find data by (`, after the task fee was paid.
+   `//*[@id='content']/div[2]/…/tr[6]` worked.
+   Feedback: document which XPath subset the native parser supports, or check the path
+   before `submitTask` so a bad path does not cost a fee.
+2. **The SDK error that reaches the caller is generic.** The script saw
+   `Undefined error. Please try again later.` (code 0). The useful 30005 text appeared only
+   in the native log line.
+3. The SDK adds `Accept-Encoding: identity` to every request (`assembly_params.js`), so
+   compressed responses are not a concern.
