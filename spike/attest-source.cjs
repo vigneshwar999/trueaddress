@@ -66,6 +66,24 @@ const CASES = {
     ],
     expect: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   },
+  // Same page, row picked by its label instead of its position (only tr[6] -> tr[td='Base'] changed).
+  "circle-label": {
+    request: {
+      url: "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      method: "GET",
+      header: {},
+      body: "",
+    },
+    resolves: [
+      {
+        keyName: "usdc_base_row",
+        parseType: "html",
+        parsePath: "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[td='Base']",
+      },
+    ],
+    expect: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    expectFirstCell: "Base",
+  },
 };
 
 const FEE_ABI = [
@@ -108,6 +126,13 @@ async function main() {
   console.log(`[spike] data: ${first.attestation.data.slice(0, 600)}`);
   const hasExpected = first.attestation.data.toLowerCase().includes(c.expect.toLowerCase());
   console.log(`[spike] data contains expected address ${c.expect}: ${hasExpected}`);
+  let labelOk = true;
+  if (c.expectFirstCell) {
+    const row = Object.values(JSON.parse(first.attestation.data))[0] || "";
+    const m = row.match(/^<tr[^>]*>\s*<td[^>]*>([^<]*)<\/td>/);
+    labelOk = !!m && m[1].trim() === c.expectFirstCell;
+    console.log(`[spike] first cell = ${m ? JSON.stringify(m[1]) : "<none>"}, exactly "${c.expectFirstCell}": ${labelOk}`);
+  }
 
   // Verification 1: SDK polls the task contract for the result and checks it.
   const results = await primus.verifyAndPollTaskResult({ taskId: task.taskId, reportTxHash: first.reportTxHash, timeoutMs: 120000 });
@@ -129,7 +154,7 @@ async function main() {
 
   const after = await wallet.getBalance();
   console.log(`[spike] spent ${ethers.utils.formatEther(before.sub(after))} ETH, total ${Date.now() - t0} ms`);
-  console.log(`[spike] RESULT ${hasExpected && sameData && viewOk ? "PASS" : "FAIL"}`);
+  console.log(`[spike] RESULT ${hasExpected && labelOk && sameData && viewOk ? "PASS" : "FAIL"}`);
 }
 
 main().then(
