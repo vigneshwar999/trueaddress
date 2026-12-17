@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TrueAddress: project overview</title>
+<style>
+  @page { size: A4; margin: 18mm 20mm; }
+  :root { --ink:#1B2A4A; --muted:#45506A; --line:#D8CFBA; --frame:#B9AF98; --gold:#73591F; --good:#1E6B45; --warn:#9A4A00; --bad:#A3241C; --card:#FBF8F1; }
+  * { box-sizing: border-box; }
+  body { margin:0; color:var(--ink); font: 10.5pt/1.6 "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; }
+  h1 { font-size: 42pt; line-height: 1.1; }
+  h2 { font-size: 19pt; margin: 0 0 9pt; }
+  h3 { font-size: 12.5pt; margin: 0 0 5pt; }
+  p { margin: 0 0 9pt; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--frame); }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  section { margin-top: 18pt; }
+  .eyebrow { font-variant: small-caps; letter-spacing: .08em; color: var(--gold); font-size: 11pt; }
+  .lead { font-size: 13.5pt; line-height: 1.55; color: var(--muted); margin-top: 12pt; max-width: 150mm; }
+  .rule { border-top: 3px double var(--ink); margin: 22pt 0 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12pt; }
+  .card { border: 1px solid var(--frame); outline: 1px solid var(--line); outline-offset: -5px; padding: 13pt 15pt; background: var(--card); }
+  .stat .n { font-family: Georgia, serif; font-size: 25pt; line-height: 1.15; font-weight: 700; }
+  .stat .l { font-size: 9pt; color: var(--muted); margin-top: 4pt; line-height: 1.45; }
+  .shot { width: 100%; border: 1px solid var(--line); display: block; }
+  .cap { font-size: 8.5pt; color: var(--muted); margin-top: 5pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  th, td { text-align: left; vertical-align: top; padding: 7pt 8pt; border-bottom: 1px solid var(--line); }
+  th { font-variant: small-caps; letter-spacing: .06em; color: var(--muted); font-weight: 600; font-size: 10pt; }
+  .links td:first-child { width: 30%; color: var(--muted); }
+  ul { margin: 0 0 9pt; padding-left: 15pt; }
+  li { margin-bottom: 5pt; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12pt; }
+  .step { border: 1px solid var(--frame); border-top: 3px double var(--ink); padding: 11pt 13pt; background: var(--card); }
+  .step .k { font-variant: small-caps; letter-spacing: .08em; color: var(--gold); font-size: 10pt; }
+  .step h3 { margin: 3pt 0 5pt; }
+  .step p { margin: 0; color: var(--muted); font-size: 9.8pt; }
+  .answers td:first-child { width: 34%; font-weight: 600; }
+  .g { color: var(--good); } .w { color: var(--warn); } .b { color: var(--bad); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+  .navy { background: var(--ink); color: #F3EEE3; padding: 13pt 15pt; }
+  .navy h3 { color: #fff; }
+  .navy li { margin-bottom: 4pt; }
+  .foot { font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- Page 1: cover -->
+<div class="page">
+  <div class="eyebrow" style="margin-top:24mm">Primus zkTLS proofs · Base Sepolia testnet</div>
+  <h1 style="margin-top:6pt">TrueAddress</h1>
+  <p class="lead">Is this the real token contract? TrueAddress checks an address against the issuer's own website, using a Primus zkTLS proof that anyone can re-check from their browser.</p>
+  <div class="rule"></div>
+
+  <section class="stats" style="margin-top:26pt">
+    <div class="card stat"><div class="n">6 / 6</div><div class="l">USDC addresses proven from Circle's own page (Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS, Avalanche) and recorded in the registry</div></div>
+    <div class="card stat"><div class="n">5</div><div class="l">clear answers: match, wrong network, look-alike, not in our list, not a valid address</div></div>
+    <div class="card stat"><div class="n">$0</div><div class="l">to run: a static site with no server and no keys. Testnet fees only, about 0.008 test ETH for the whole project</div></div>
+  </section>
+
+  <section style="margin-top:30pt">
+    <h3>Links</h3>
+    <table class="links">
+      <tr><td>Live site</td><td><a href="https://trueaddress-web.vercel.app">trueaddress-web.vercel.app</a></td></tr>
+      <tr><td>Registry contract (source verified)</td><td><a href="https://base-sepolia.blockscout.com/address/0x158c5bf9113e0bb065f9cc78177a4bea51dd4477">base-sepolia.blockscout.com/address/0x158c…4477</a></td></tr>
+      <tr><td>Source code (MIT)</td><td><a href="https://github.com/vigneshwar999/trueaddress">github.com/vigneshwar999/trueaddress</a></td></tr>
+      <tr><td>Proven page</td><td><a href="https://developers.circle.com/stablecoins/usdc-contract-addresses">developers.circle.com/stablecoins/usdc-contract-addresses</a></td></tr>
+    </table>
+  </section>
+
+  <p class="foot" style="margin-top:36pt">An independent project built on the Primus Network. It is not made, affiliated with, or endorsed by Primus Labs or Circle. The proofs and the registry are on Base Sepolia (testnet); the addresses are Circle's mainnet USDC addresses. Figures as of 17 Dec 2026.</p>
+</div>
+
+<!-- Page 2: problem + match -->
+<div class="page">
+  <h2>The problem</h2>
+  <p>Fake tokens copy a real token's name and symbol. Look-alike addresses copy the first and last characters of a real one, so a quick glance passes.</p>
+  <p>To check an address today you trust someone's list: a token list, an explorer label, a scam database. The issuer's own website is the real source, but a smart contract or a wallet can't read a website, and a screenshot proves nothing.</p>
+
+  <h2 style="margin-top:18pt">What TrueAddress does</h2>
+  <p>A Primus attestor fetches the issuer's page over TLS and proves one table row: the network name and the address, exactly as the page shows them. The TrueAddress site then re-checks that proof on Base Sepolia in your browser and gives a plain answer.</p>
+
+  <section>
+    <img class="shot" src="screenshots/match-page.png" alt="TrueAddress showing a match for USDC on Base" style="width:88%; margin:0 auto">
+    <div class="cap">The live site, 17 Dec 2026: USDC on Base matches Circle's page. The proof's age is shown, because pages can change.</div>
+  </section>
+</div>
+
+<!-- Page 3: how it works + answers -->
+<div class="page">
+  <h2>How it works</h2>
+  <section class="flow" style="margin-top:8pt">
+    <div class="step"><span class="k">Step 1</span><h3>Prove the page</h3><p>A Primus attestor reads Circle's USDC page over TLS and proves one row, picked by XPath: the label cell (for example "Base") and the address.</p></div>
+    <div class="step"><span class="k">Step 2</span><h3>Check it on chain</h3><p>Primus' task contract stores the proof. <b>TrueAddressRegistry</b> accepts it only if it is a plain read of the pinned page and row, and the data equals the pinned row with the address filled in.</p></div>
+    <div class="step"><span class="k">Step 3</span><h3>Re-check in the browser</h3><p>The site reads each proof from Base Sepolia over a public RPC and runs the same checks. A row appears only after its proof passes.</p></div>
+  </section>
+
+  <section>
+    <h3>Five answers</h3>
+    <table class="answers">
+      <tr><td class="g">Matches</td><td>The issuer's page showed this address for this network, with the proof's age.</td></tr>
+      <tr><td class="w">Right token, wrong network</td><td>The address is proven for another network; shows the proven address for the one you picked.</td></tr>
+      <tr><td class="b">Looks like, but different</td><td>Same first and last characters as a proven address; the differing characters are highlighted.</td></tr>
+      <tr><td>Not in our list</td><td>Says plainly that this does not mean fake; the list is small.</td></tr>
+      <tr><td>Not a valid address</td><td>Including a wrong checksum, which often means a typo or an edited address.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <img class="shot" src="screenshots/lookalike-card.png" alt="Look-alike answer" style="width:88%; margin:0 auto">
+    <div class="cap" style="text-align:center">A look-alike of USDC on Base: one middle character changed, and highlighted.</div>
+  </section>
+</div>
+
+<!-- Page 4: what is live, honesty, learnings -->
+<div class="page">
+  <h2>What is live</h2>
+  <img class="shot" src="screenshots/coverage.png" alt="Coverage table" style="width:80%">
+  <div class="cap">All six proofs, re-checked live on the site. Proofs made 16 Dec 20:10 UTC and 17 Dec 11:47 to 12:06 UTC.</div>
+
+  <section>
+    <table>
+      <tr><th>Part</th><th>What it is</th></tr>
+      <tr><td>Attestations</td><td><code>@primuslabs/network-core-sdk</code> with the native backend, HTML mode with XPath, run from WSL.</td></tr>
+      <tr><td>Registry</td><td>Solidity and Foundry on Base Sepolia. Source verified on Blockscout (full match). 20 unit tests and 6 read-only fork tests on the real proofs.</td></tr>
+      <tr><td>Checker and site</td><td>TypeScript and viem, shared by the tests and the site. Next.js static export on Vercel. 32 tests, 5 of which read Base Sepolia.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h3>What we learned building on Primus</h3>
+    <ul>
+      <li><b>XPath:</b> the native HTML parser accepted less XPath than the SDK's JS helper. A predicate path that the JS helper accepted failed natively with error 30005, after the fee was paid; a plain positional path worked. We tried only one such path, so which part fails is not isolated.</li>
+      <li><b>Errors:</b> the caller saw only "Undefined error" for both a parse error and a network error; the real code was in the native log.</li>
+      <li><b>Stored form differs:</b> the SDK appends <code>?</code> to parse paths, and parse type and request headers read back empty from the task contract, so a contract must pin the stored form.</li>
+      <li>Full notes in <code>docs/BUILD_LOG.md</code>; every live run, pass or fail, with task ids and costs in <code>docs/RESEARCH.md</code>.</li>
+    </ul>
+  </section>
+</div>
+
+<!-- Page 5: honesty + next -->
+<div class="page" style="font-size:10pt">
+  <h2>What a match does and does not mean</h2>
+  <section class="two" style="margin-top:8pt">
+    <div class="navy">
+      <h3>What a match means</h3>
+      <ul style="margin:0">
+        <li>The issuer's page showed this address for that network when the proof was made.</li>
+        <li>It trusts the Primus attestor, the task contract and the public RPC.</li>
+        <li>Which pages count, and that "Base" means chain 8453, are our choices.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What it does not mean, or not yet</h3>
+      <ul style="margin:0">
+        <li>It does not say a token is safe. A token contract is not an address to send funds to.</li>
+        <li>Proofs are snapshots; refreshing them is not built yet.</li>
+        <li>The site reads the Primus proofs directly, not the registry.</li>
+        <li>One issuer (Circle), testnet only, no wallet plugin yet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>Why only our wallet's proofs count</h3>
+    <p>Request headers read back empty from the task contract on every task we checked, so the contract cannot see what a stranger's attestor was asked to send. The registry therefore accepts proofs submitted by our wallet only. The registry owner is a hot testnet key.</p>
+  </section>
+
+  <section>
+    <h3>Nearest existing work</h3>
+    <p>ERC-7529 and ENS DNSSEC import need each project to act; token lists trust a curator. No other tool that proves contract addresses from a project's own website with zkTLS was found in our search (GitHub, web search, Primus builder repos) as of 17 Dec 2026.</p>
+  </section>
+
+  <section>
+    <h3>Next</h3>
+    <ul>
+      <li>Refresh proofs on a schedule, and add issuers beyond Circle.</li>
+      <li>Show the registry on the site as a second check.</li>
+      <li>A wallet plugin (MetaMask Snap) that warns before a swap or an approval. Whether ordinary MetaMask users can install a new Snap is not confirmed.</li>
+    </ul>
+  </section>
+
+  <p class="foot" style="margin-top:16pt">TrueAddress is MIT licensed, except the Primus ABI files, forge-std and the quoted snippets of Circle's page. Built on the Primus Network; not made or endorsed by Primus Labs or Circle.</p>
+</div>
+
+</body>
+</html>
