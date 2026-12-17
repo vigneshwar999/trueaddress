@@ -1,45 +1,92 @@
 # TrueAddress
 
-Check a crypto address against the project's own website, with a proof anyone can re-check.
+**Is this the real token contract?** TrueAddress checks a token contract address against the
+issuer's own website, with a [Primus](https://primuslabs.xyz) zkTLS proof anyone can re-check.
 
-People lose funds by copying a look-alike address or a fake token contract. TrueAddress
-uses Primus zkTLS attestations to prove that an official page, for example Circle's USDC
-address page, showed a given address for a given chain. The proof is checked by the Primus
-task contract and kept onchain.
+## The problem
 
-## Status (17 Dec 2026; proofs made 16 Dec 20:10 UTC and 17 Dec 11:47–12:06 UTC)
+Fake tokens copy a real token's name and symbol, and address-poisoning attacks plant look-alike
+addresses that share the first and last characters of a real one. To check an address today you
+trust someone's list: a token list, an explorer label, a scam database. The issuer's own website
+is the real source, but a smart contract or a wallet can't read a website, and a screenshot proves
+nothing.
 
-| Part | State |
+## What TrueAddress does
+
+1. **Prove the page.** A Primus attestor fetches the issuer's page over TLS (for example Circle's
+   [USDC address page](https://developers.circle.com/stablecoins/usdc-contract-addresses)) and
+   proves one table row: the network name and the address, exactly as the page shows them.
+2. **Check it on chain.** The Primus task contract on Base Sepolia stores the proof, including
+   which URL and which part of the page were read. `TrueAddressRegistry` accepts a proof only if
+   it is a plain read of the pinned page and row, and its data equals the pinned row template
+   with the address filled in. The template contains the page's own label cell ("Base"), so the
+   label is part of what was proven.
+3. **Re-check in the browser.** The web page reads each proof back from Base Sepolia and runs the
+   same checks before it gives one of five answers:
+   - **Matches** the issuer's page (with the proof's age)
+   - **Right token, wrong network**, showing the proven address for the network you picked
+   - **Looks like** a proven address but is different (the address-poisoning case)
+   - **Not in our list** (which does not mean fake)
+   - **Not a valid address**, including a wrong checksum
+
+## What is live (Base Sepolia, testnet)
+
+| | |
 |---|---|
-| Live attestations of Circle's USDC page on Base Sepolia | 6 rows proven: Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS, Avalanche C-Chain (see `docs/RESEARCH.md`) |
-| Live attestation of a keyless JSON source (Gate) | Works: 1 run |
-| Registry contract | Built and tested (26 Foundry tests: 20 unit, 6 fork tests). Deployed on Base Sepolia at `0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477` with all 6 sources and 6 proofs recorded; checked by a live read-only test. Owner is a hot testnet key. Source verified on [Blockscout](https://base-sepolia.blockscout.com/address/0x158c5bf9113e0bb065f9cc78177a4bea51dd4477) (full match) |
-| Shared checker (`packages/core`) | Built: same checks off chain, look-alike detection, verdicts; 32 tests (5 read Base Sepolia; `OFFLINE=1` skips them) |
-| Web page "Is this the real token contract?" (`apps/web`) | Built: static site, re-checks each proof live in the browser; five answers (match, wrong network, look-alike, not listed, invalid); not deployed |
-| MetaMask Snap | Not built; install rules not confirmed |
+| Proven addresses | USDC on Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS and Avalanche C-Chain, from Circle's page. Proofs made 16 Dec 20:10 UTC and 17 Dec 11:47–12:06 UTC |
+| Registry | [`0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477`](https://base-sepolia.blockscout.com/address/0x158c5bf9113e0bb065f9cc78177a4bea51dd4477), source verified on Blockscout (full match), all six proofs recorded |
+| Web page | `apps/web`, a static site with no server and no keys |
 
-Testnet only. Nothing here is on mainnet.
+The addresses are mainnet token addresses; the proofs and the registry are on a test network.
+
+## What a match does and does not mean
+
+- It means the issuer's page showed this address for that network at the time shown. Pages
+  change; nothing refreshes the proofs yet, so check the age.
+- It does not mean a token is safe, and a token contract is not an address to send funds to.
+- Which pages count, and that the label "Base" means chain id 8453, are our choices, not part of
+  the proof.
+- A match trusts the Primus attestor that made the proof, the Primus task contract, and the
+  public RPC the page reads through. The page does not re-check the attestor's signature itself.
+- Only proofs submitted by our wallet are accepted, because the task contract stores request
+  headers empty and cannot show what a stranger sent. The registry owner is a hot testnet key.
+
+## Repository
+
+| Path | What |
+|---|---|
+| `contracts/` | `TrueAddressRegistry` (Foundry): 20 unit tests, 6 read-only fork tests on the real proofs. Deployment record in `contracts/deployments/` |
+| `packages/core/` | Shared checker: sources, the same proof checks off chain, look-alike detection, verdicts. 32 tests, 5 of which read Base Sepolia |
+| `apps/web/` | The web page (Next.js static export) |
+| `spike/` | Scripts that made the live attestations, generated the sources and deployed the registry |
+| `docs/RESEARCH.md` | Every live run, pass or fail, with task ids and costs |
+| `docs/BUILD_LOG.md` | Feedback on the Primus SDK and docs found while building |
 
 ## Run it
 
 ```bash
+git submodule update --init      # forge-std, for the contracts
 pnpm install
-pnpm test                 # checker tests (one reads Base Sepolia; OFFLINE=1 skips it)
-pnpm contracts:test       # Foundry: unit tests + read-only fork tests
+pnpm test                        # checker tests; OFFLINE=1 skips the five that read Base Sepolia
+pnpm contracts:test              # Foundry unit tests + read-only fork tests
 pnpm --filter @trueaddress/web dev   # http://localhost:3100
 ```
 
-A match means the token's contract address, as the issuer's page lists it. It is not an
-address to send funds to, and not a statement that a token is safe.
+## Not built yet
+
+- Refreshing proofs on a schedule, and more issuers than Circle.
+- Showing the registry on the web page as a second check (the page reads the Primus proofs directly).
+- A wallet plugin (MetaMask Snap). Whether ordinary MetaMask users can install a new Snap is not confirmed.
 
 ## Licence
 
 MIT, see `LICENSE`. Exceptions: `packages/core/abi/*.json` are copied from Primus's
-`@primuslabs/network-core-sdk` (see `packages/core/abi/README.md`) and are not covered by this licence;
-`contracts/lib/forge-std` is a submodule under its own licence; the snippets of Circle's page in
-`packages/core/sources.json` and the test fixtures are facts about that page, not code of this repo.
+`@primuslabs/network-core-sdk` (see `packages/core/abi/README.md`) and are not covered by this
+licence; `contracts/lib/forge-std` is a submodule under its own licence; the snippets of Circle's
+page in `packages/core/sources.json` and the test fixtures are facts about that page, not code of
+this repo.
 
 ## Not affiliated
 
-Built on the Primus Network (https://primuslabs.xyz). Not made or endorsed by Primus Labs,
-Circle, or any project whose page is attested.
+Built on the Primus Network. Not made or endorsed by Primus Labs, Circle, or any issuer whose
+page is proven.
