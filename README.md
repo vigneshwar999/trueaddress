@@ -7,7 +7,7 @@ uses Primus zkTLS attestations to prove that an official page, for example Circl
 address page, showed a given address for a given chain. The proof is checked by the Primus
 task contract and kept onchain.
 
-## Status (17 Dec 2026)
+## Status (17 Dec 2026; proofs made 16 Dec 2026 20:05–20:42 UTC)
 
 | Part | State |
 |---|---|

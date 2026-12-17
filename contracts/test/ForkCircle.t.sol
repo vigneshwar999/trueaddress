@@ -6,7 +6,7 @@ import {TrueAddressRegistry} from "../src/TrueAddressRegistry.sol";
 import {IPrimusNetworkTask} from "../src/IPrimusNetworkTask.sol";
 
 /// @dev Read-only fork of Base Sepolia. Checks the registry against the real Primus tasks
-///      from the 17 Dec 2026 spike. Spends nothing. Run: forge test --match-contract Fork
+///      from the 16 Dec 2026 (UTC) spike. Spends nothing. Run: forge test --match-contract Fork
 contract ForkCircleTest is Test {
     IPrimusNetworkTask internal constant TASK = IPrimusNetworkTask(0xC02234058caEaA9416506eABf6Ef3122fCA939E8);
     address internal constant SUBMITTER = 0x45B8Ee5158294F9663ecD4716Bb06E05CE5271cd;

@@ -1,6 +1,6 @@
 # Build log and Primus docs feedback
 
-## 17 Dec 2026: first live attestations
+## 16 Dec 2026, 20:05–20:42 UTC (17 Dec local): first live attestations
 
 1. **The native HTML parser accepts less XPath than the SDK's JS helper.**
    `getRawHtmlByXPath` in `network-core-sdk/dist/utils.js` uses jsdom, which accepted

@@ -24,7 +24,7 @@ forge test                       # 19 unit tests (mock) + 5 read-only fork tests
 forge test --no-match-contract Fork   # offline only
 ```
 
-The fork tests read the real 17 Dec 2026 tasks: run 3 (Circle, passes), run 4 (unfinished),
+The fork tests read the real tasks from 16 Dec 2026 (UTC): run 3 (Circle, passes), run 4 (unfinished),
 run 1 (Gate, a different page). They spend nothing.
 
 Not deployed yet.

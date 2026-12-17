@@ -20,7 +20,7 @@ export default function Home() {
           <a className="text-accent underline" href="https://primuslabs.xyz" target="_blank" rel="noreferrer">
             Primus
           </a>{" "}
-          zkTLS proof that your browser re-checks on chain. No list someone else keeps, and no trust in us for what the page said.
+          zkTLS proof that your browser re-checks on chain. The address comes from the issuer&apos;s page itself; we only choose which pages count.
         </p>
       </section>
 
@@ -47,6 +47,7 @@ export default function Home() {
           <li>
             Which pages count, and that &ldquo;Base&rdquo; means Base mainnet (chain 8453), are our choices, not part of the proof.
           </li>
+          <li>Your browser checks the proof as stored by the Primus task contract, read through a public RPC: task status, page, row, label and address. A match trusts the Primus attestor that made the proof, the Primus contract and that RPC. It does not re-check the attestor&apos;s signature itself.</li>
           <li>Proofs are on Base Sepolia (a test network) while the addresses are mainnet addresses. This is a preview.</li>
         </ul>
       </section>

@@ -134,8 +134,8 @@ function ResultCard({ v, input }: { v: Verdict; input: string }) {
       return (
         <Card tone="warn" icon="!" title={`This is ${v.entry.source.asset} on ${chainName(v.entry.source.chainId)}, not on ${chainName(v.chosenChainId)}`}>
           <p>
-            {v.entry.source.issuer}&apos;s page lists this address for {v.entry.source.chainLabel}. On {chainName(v.chosenChainId)}{" "}
-            {v.entry.source.asset} has a different address, which we have not proven yet. Check which network you are on.
+            {v.entry.source.issuer}&apos;s page lists this address for {v.entry.source.chainLabel}. We have no proof for it on{" "}
+            {chainName(v.chosenChainId)}. Check which network you are on.
           </p>
           <ProofLinks e={v.entry} />
         </Card>
