@@ -20,7 +20,7 @@ import {IPrimusNetworkTask} from "./IPrimusNetworkTask.sol";
 ///   - that the label "Base" means chain id 8453 (`chainId` is our mapping)
 ///   - the issuer / asset names ("Circle", "USDC") shown to users
 ///   - which pages count as official
-/// Request headers are stored empty by the Primus task contract, so the contract cannot see
+/// Request headers read back empty from the Primus task contract on every task we checked, so the contract cannot see
 /// what headers were sent. That is why only tasks from `primusSubmitter` are accepted.
 contract TrueAddressRegistry {
     uint8 internal constant TASK_SUCCESS = 1;

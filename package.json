@@ -7,7 +7,7 @@
   "scripts": {
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "contracts:test": "cd contracts && forge test"
+    "contracts:test": "node scripts/forge.mjs test"
   },
   "devDependencies": {
     "typescript": "^5.6.0"

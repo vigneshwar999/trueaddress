@@ -11,7 +11,8 @@
 5. The task was not used before, and its attestation is newer than the source's current one.
 
 Set by the owner, not proven: which pages count, display names, and the label → chain id mapping.
-Request headers are stored empty by Primus, so only our own wallet's tasks are accepted.
+Request headers read back empty on the tasks we checked, so only our own wallet's tasks are accepted.
+One task must reveal exactly one field. Putting several rows in one attestation would need a contract change.
 
 `check(chainId, address)` returns whether an active source currently lists that address.
 

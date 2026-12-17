@@ -102,3 +102,10 @@ app.uniswap.org.
    exact cell match (`Base`, not a substring, so `Base Sepolia` cannot pass as `Base`).
    Pinning URL and path is not enough on its own.
 4. **Results are dated.** A proof says what the page showed at that time. Show its age.
+
+## Registry (built 17 Dec 2026, not deployed)
+
+`contracts/src/TrueAddressRegistry.sol` applies the rules above: exact URL, key name and stored
+parse path pinned per source; the proven data must equal a pinned row template (which holds the
+label cell) with the address filled in; proofs only move forward in time. Only tasks from our
+wallet count, because headers read back empty. Tested against the real run 3 task by a fork test.

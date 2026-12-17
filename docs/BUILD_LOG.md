@@ -20,3 +20,6 @@
    got only `Undefined error. Please try again later.` (code 0). The task is left at status 0.
    Feedback: return the native error code to the caller, and say in the docs whether a task
    left INIT after such a failure can be retried or refunded.
+5. **What the task contract stores differs from what was sent.** The SDK appends `?` to HTML
+   parse paths, and `parseType` reads back empty (we sent `html`). Request headers read back
+   empty too. A contract that pins these must pin the stored form; worth documenting.
