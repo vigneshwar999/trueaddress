@@ -27,4 +27,6 @@ forge test --no-match-contract Fork   # offline only
 The fork tests read the real tasks from 16–17 Dec 2026 (UTC): every proof in `packages/core/proofs.json`
 (all must record), run 4 (unfinished), run 1 (Gate, a different page). They spend nothing.
 
-Not deployed yet.
+Deployed on Base Sepolia at `0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477` with six sources and six
+recorded proofs. Details (tx, block, commit, compiler) in `deployments/base-sepolia.json`; the
+live read-only check is `packages/core/test/registry.live.test.ts`.

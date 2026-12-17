@@ -7,7 +7,8 @@
  * envFile needs PRIMUS_SIGNER_PRIVATE_KEY and RPC_URL (values never printed). The signer becomes
  * the registry owner. Resumable: the address is saved to contracts/deployments/base-sepolia.json
  * as soon as the deploy confirms; a rerun skips sources and proofs already on chain.
- * --dry-run estimates gas and cost and sends nothing.
+ * --dry-run estimates gas and cost and sends nothing. It prices the whole sequence even when
+ * resuming, so on a resume it over-estimates (safe side); the real-spend cap still applies.
  */
 const fs = require("node:fs");
 const path = require("node:path");

@@ -157,7 +157,8 @@ and all six proof records are **not** on chain yet. Details in `contracts/deploy
 (cap 0.0003). The sends set no fees, so ethers v5 applied its default 1.5 gwei priority fee: every
 transaction paid 1.505 gwei, about 250x the base fee. Six transactions cost **0.00766 test ETH**,
 about 25x the cap; the cap only checked the estimate, never real spend. The wallet fell from
-0.00820 to 0.000538 test ETH, roughly two days of ReserveWatch's hourly runs. The resume attempt
+0.00820 to 0.000538 test ETH, about a day and a half of ReserveWatch's hourly runs. It was
+topped up at about 12:33 UTC; no hourly run fell in the low-balance window (12:24–12:33). The resume attempt
 then failed at gas estimation (wallet could not cover the 1.5 gwei price) and sent nothing
 (nonce unchanged at 256).
 
