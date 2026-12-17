@@ -145,3 +145,26 @@ above a pinned row shifts its `tr[n]`. The proof then holds a different row, so 
 and template no longer match and the source fails safe. Recovering needs a re-pin, and the
 registry cannot edit a source's path, so that means adding a new source and deactivating the old.
 
+## Registry deploy, 17 Dec 2026 12:24 UTC (partial) and an overspend
+
+`TrueAddressRegistry` is deployed on Base Sepolia at `0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477`
+(tx `0x34b973a8…77b8bb`, block 72941886, commit `4ffcdcf`, solc 0.8.24, optimizer, via IR).
+Owner and Primus submitter: `0x45B8…71cd`, a hot testnet key shared with the ReserveWatch worker.
+Five sources were added (Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS). Avalanche's source
+and all six proof records are **not** on chain yet. Details in `contracts/deployments/base-sepolia.json`.
+
+**Overspend.** The dry run priced gas at the node's 0.006 gwei and estimated 0.000052 test ETH
+(cap 0.0003). The sends set no fees, so ethers v5 applied its default 1.5 gwei priority fee: every
+transaction paid 1.505 gwei, about 250x the base fee. Six transactions cost **0.00766 test ETH**,
+about 25x the cap; the cap only checked the estimate, never real spend. The wallet fell from
+0.00820 to 0.000538 test ETH, roughly two days of ReserveWatch's hourly runs. The resume attempt
+then failed at gas estimation (wallet could not cover the 1.5 gwei price) and sent nothing
+(nonce unchanged at 256).
+
+Fix in `spike/deploy-registry.cjs`: an explicit legacy `gasPrice` from the node on every
+transaction (as the Primus SDK does), a refusal above 0.1 gwei, and the cap enforced on the real
+balance before and after each transaction. Remaining work (1 source, 6 records) is about
+3.6M gas, about 0.000022 test ETH at 0.006 gwei.
+
+Project spend so far: about 0.0078 test ETH (9 attestation runs about 0.000107, deploy 0.00766).
+

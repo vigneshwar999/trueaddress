@@ -54,12 +54,15 @@ async function main() {
   const wallet = new ethers.Wallet(KEY, provider);
   if (wallet.address !== SUBMITTER) throw new Error(`refusing: signer ${wallet.address} is not the TrueAddress wallet`);
   const before = await wallet.getBalance();
+  // Explicit legacy gas price on EVERY transaction. Without it ethers v5 adds a 1.5 gwei
+  // priority fee, about 250x what Base Sepolia needs (that bug cost 0.0077 test ETH on 17 Dec).
   const gasPrice = await provider.getGasPrice();
+  const FEES = { gasPrice, type: 0 };
   console.log(`[deploy] signer ${wallet.address} balance ${ethers.utils.formatEther(before)} ETH, gas price ${ethers.utils.formatUnits(gasPrice, "gwei")} gwei`);
 
   const factory = new ethers.ContractFactory(artifact.abi, artifact.bytecode.object, wallet);
   const deployTx = factory.getDeployTransaction(PRIMUS_TASK, SUBMITTER);
-  const deployGas = await provider.estimateGas({ ...deployTx, from: wallet.address });
+  const deployGas = await provider.estimateGas({ ...deployTx, ...FEES, from: wallet.address });
   const oracle = new ethers.Contract(ORACLE, ["function getL1Fee(bytes) view returns (uint256)"], provider);
   const l1Deploy = await oracle.getL1Fee(deployTx.data);
   // L1 data fee for the other 12 txs: price them at the deploy's per-byte rate on their calldata size.
@@ -80,6 +83,22 @@ async function main() {
   console.log(`[deploy] estimate: L2 ${ethers.utils.formatEther(l2Total)} + L1 data ${ethers.utils.formatEther(l1Total)} = ${ethers.utils.formatEther(est)} ETH (x2 margin ${ethers.utils.formatEther(estWithMargin)}), cap ${CAP_ETH}`);
   const cap = ethers.utils.parseEther(CAP_ETH);
   if (estWithMargin.gt(cap)) throw new Error("estimate with margin is over the cap; not sending");
+  if (gasPrice.gt(ethers.utils.parseUnits("0.1", "gwei"))) throw new Error(`gas price ${ethers.utils.formatUnits(gasPrice, "gwei")} gwei looks wrong for Base Sepolia; not sending`);
+  // Cap on REAL spend: checked before and after every transaction.
+  const spentOk = async (next) => {
+    const spent = before.sub(await wallet.getBalance());
+    const worst = next ? next.mul(gasPrice) : ethers.BigNumber.from(0);
+    if (spent.add(worst).gt(cap)) throw new Error(`stopping: spent ${ethers.utils.formatEther(spent)} ETH, next tx could reach the cap ${CAP_ETH}`);
+  };
+  const send = async (label, populate) => {
+    const gasLimit = (await populate.estimate()).mul(12).div(10);
+    await spentOk(gasLimit);
+    const tx = await populate.send({ ...FEES, gasLimit });
+    const rc = await tx.wait();
+    console.log(`[deploy] ${label} (${rc.transactionHash}, gas ${rc.gasUsed.toString()} at ${ethers.utils.formatUnits(rc.effectiveGasPrice, "gwei")} gwei)`);
+    await spentOk(null);
+    return rc;
+  };
   if (DRY) {
     console.log("[deploy] dry run: nothing sent");
     return;
@@ -92,8 +111,10 @@ async function main() {
     reg = new ethers.Contract(state.address, artifact.abi, wallet);
     console.log(`[deploy] resuming registry ${state.address}`);
   } else {
-    const c = await factory.deploy(PRIMUS_TASK, SUBMITTER);
+    await spentOk(deployGas.mul(12).div(10));
+    const c = await factory.deploy(PRIMUS_TASK, SUBMITTER, { ...FEES, gasLimit: deployGas.mul(12).div(10) });
     const rc = await c.deployTransaction.wait();
+    await spentOk(null);
     const commit = execSync("git rev-parse HEAD", { cwd: repo }).toString().trim();
     state = {
       chainId: CHAIN_ID,
@@ -117,9 +138,8 @@ async function main() {
   const have = (await reg.sourceCount()).toNumber();
   for (let i = have; i < SOURCES.length; i++) {
     const s = SOURCES[i];
-    const tx = await reg.addSource(s.issuer, s.asset, s.chainLabel, s.chainId, s.url, s.keyName, s.parsePathOnchain, s.template);
-    await tx.wait();
-    console.log(`[deploy] source ${i} ${s.id} added (${tx.hash})`);
+    const a = [s.issuer, s.asset, s.chainLabel, s.chainId, s.url, s.keyName, s.parsePathOnchain, s.template];
+    await send(`source ${i} ${s.id} added`, { estimate: () => reg.estimateGas.addSource(...a, FEES), send: (o) => reg.addSource(...a, o) });
   }
   for (let i = 0; i < SOURCES.length; i++) {
     const g = await reg.getSource(i);
@@ -136,10 +156,9 @@ async function main() {
       console.log(`[deploy] ${p.sourceId} already recorded`);
       continue;
     }
-    const tx = await reg.record(idx, p.taskId, PREDICTED[p.sourceId].address);
-    const rc = await tx.wait();
+    const a = [idx, p.taskId, PREDICTED[p.sourceId].address];
+    const rc = await send(`${p.sourceId} recorded`, { estimate: () => reg.estimateGas.record(...a, FEES), send: (o) => reg.record(...a, o) });
     recorded.push({ sourceId: p.sourceId, tx: rc.transactionHash });
-    console.log(`[deploy] ${p.sourceId} recorded (${rc.transactionHash}, gas ${rc.gasUsed.toString()})`);
   }
   state.records = [...(state.records || []), ...recorded];
   fs.writeFileSync(DEPLOY_FILE, JSON.stringify(state, null, 2) + "\n");

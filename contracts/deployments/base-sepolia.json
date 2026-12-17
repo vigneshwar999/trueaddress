@@ -1,0 +1,16 @@
+{
+  "chainId": 84532,
+  "address": "0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477",
+  "deployTx": "0x34b973a8aec5a3cde752611ddd9799e99f23f2751b0fbb09c76288141477b8bb",
+  "block": 72941886,
+  "owner": "0x45B8Ee5158294F9663ecD4716Bb06E05CE5271cd",
+  "primusTask": "0xC02234058caEaA9416506eABf6Ef3122fCA939E8",
+  "primusSubmitter": "0x45B8Ee5158294F9663ecD4716Bb06E05CE5271cd",
+  "commit": "4ffcdcf0ef535ef19724d87f85e596ae469671b4",
+  "compiler": {
+    "solc": "0.8.24",
+    "optimizer": true,
+    "viaIR": true
+  },
+  "deployedAt": "2026-12-17T12:24:06.552Z"
+}
