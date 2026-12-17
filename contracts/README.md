@@ -20,11 +20,11 @@ One task must reveal exactly one field. Putting several rows in one attestation 
 
 ```bash
 git submodule update --init      # forge-std
-forge test                       # 19 unit tests (mock) + 5 read-only fork tests on Base Sepolia
+forge test                       # 20 unit tests (mock) + 6 read-only fork tests on Base Sepolia
 forge test --no-match-contract Fork   # offline only
 ```
 
-The fork tests read the real tasks from 16 Dec 2026 (UTC): run 3 (Circle, passes), run 4 (unfinished),
-run 1 (Gate, a different page). They spend nothing.
+The fork tests read the real tasks from 16–17 Dec 2026 (UTC): every proof in `packages/core/proofs.json`
+(all must record), run 4 (unfinished), run 1 (Gate, a different page). They spend nothing.
 
 Not deployed yet.

@@ -1,6 +1,7 @@
 import { createPublicClient, fallback, http } from "viem";
 import { baseSepolia } from "viem/chains";
 import {
+  CHAINS,
   PROOFS,
   PRIMUS_TASK,
   TRUEADDRESS_SUBMITTER,
@@ -54,5 +55,11 @@ export async function loadProofs(): Promise<LoadResult> {
       }
     }),
   );
+  // Stable order: the network list order, not whichever read finished first.
+  const rank = (id: number) => {
+    const i = CHAINS.findIndex((c) => c.id === id);
+    return i === -1 ? CHAINS.length : i;
+  };
+  out.proven.sort((x, y) => rank(x.source.chainId) - rank(y.source.chainId));
   return out;
 }

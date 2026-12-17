@@ -19,6 +19,14 @@ describe("verdict", () => {
   it("right address, wrong chain", () => {
     expect(verdict(USDC, 1, [entry])).toMatchObject({ kind: "wrong-chain", chosenChainId: 1 });
   });
+  it("wrong chain shows the proven address for the chosen chain when there is one", () => {
+    const eth: ProvenEntry = { ...entry, source: sourceById("circle-usdc-ethereum"), address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" };
+    const v = verdict(eth.address, 8453, [entry, eth]);
+    expect(v).toMatchObject({ kind: "wrong-chain", chosenChainId: 8453 });
+    expect(v.kind === "wrong-chain" && v.expected?.address).toBe(USDC);
+    const v2 = verdict(eth.address, 137, [entry, eth]);
+    expect(v2.kind === "wrong-chain" && v2.expected).toBeUndefined();
+  });
   it("look-alike", () => {
     expect(verdict("0x8335" + "1".repeat(32) + "2913", 8453, [entry])).toMatchObject({ kind: "look-alike", prefix: 4 });
   });

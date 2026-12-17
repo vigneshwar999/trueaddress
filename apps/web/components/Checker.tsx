@@ -137,6 +137,12 @@ function ResultCard({ v, input }: { v: Verdict; input: string }) {
             {v.entry.source.issuer}&apos;s page lists this address for {v.entry.source.chainLabel}. We have no proof for it on{" "}
             {chainName(v.chosenChainId)}. Check which network you are on.
           </p>
+          {v.expected && (
+            <p className="rounded-lg bg-white/70 p-3 text-sm">
+              {v.expected.source.issuer}&apos;s page lists {v.expected.source.asset} on {chainName(v.chosenChainId)} as{" "}
+              <span className="addr font-medium">{v.expected.address}</span> (proven {age(v.expected.attestedAtMs)}).
+            </p>
+          )}
           <ProofLinks e={v.entry} />
         </Card>
       );
@@ -250,7 +256,7 @@ function Coverage({ load }: { load: Load }) {
                     {e.source.asset} <span className="text-muted">({e.source.issuer})</span>
                   </td>
                   <td className="py-2.5 pr-3">{chainName(e.source.chainId)}</td>
-                  <td className="addr py-2.5 pr-3" title={e.address}>
+                  <td className="addr whitespace-nowrap py-2.5 pr-3 [word-break:normal]" title={e.address}>
                     {short(e.address, 8, 6)}
                   </td>
                   <td className="py-2.5 pr-3">

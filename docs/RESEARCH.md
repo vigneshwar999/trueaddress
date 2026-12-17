@@ -140,3 +140,8 @@ Polygon PoS 137, Avalanche C-Chain 43114) is our config, not part of the proof.
 
 Total paid so far: 9 runs, about 0.000107 test ETH; 7 passes, 1 XPath error, 1 network error.
 
+Row-order risk: Circle's table is roughly alphabetical (38 rows on 17 Dec). A new chain added
+above a pinned row shifts its `tr[n]`. The proof then holds a different row, so the exact label
+and template no longer match and the source fails safe. Recovering needs a re-pin, and the
+registry cannot edit a source's path, so that means adding a new source and deactivating the old.
+

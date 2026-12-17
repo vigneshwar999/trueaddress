@@ -7,14 +7,14 @@ uses Primus zkTLS attestations to prove that an official page, for example Circl
 address page, showed a given address for a given chain. The proof is checked by the Primus
 task contract and kept onchain.
 
-## Status (17 Dec 2026; proofs made 16 Dec 2026 20:05–20:42 UTC)
+## Status (17 Dec 2026; proofs made 16 Dec 20:10 UTC and 17 Dec 11:47–12:06 UTC)
 
 | Part | State |
 |---|---|
 | Live attestations of Circle's USDC page on Base Sepolia | 6 rows proven: Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS, Avalanche C-Chain (see `docs/RESEARCH.md`) |
 | Live attestation of a keyless JSON source (Gate) | Works: 1 run |
-| Registry contract | Built and tested (24 Foundry tests, 5 against the real Base Sepolia proof); not deployed |
-| Shared checker (`packages/core`) | Built: same checks off chain, look-alike detection; 10 tests |
+| Registry contract | Built and tested (26 Foundry tests: 20 unit, 6 read-only fork tests on the real Base Sepolia proofs); not deployed |
+| Shared checker (`packages/core`) | Built: same checks off chain, look-alike detection, verdicts; 28 tests |
 | Web page "Is this the real token contract?" (`apps/web`) | Built: static site, re-checks each proof live in the browser; five answers (match, wrong network, look-alike, not listed, invalid); not deployed |
 | MetaMask Snap | Not built; install rules not confirmed |
 

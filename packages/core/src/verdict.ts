@@ -34,7 +34,7 @@ export type ProvenEntry = {
 export type Verdict =
   | { kind: "invalid"; reason: string }
   | { kind: "match"; entry: ProvenEntry }
-  | { kind: "wrong-chain"; entry: ProvenEntry; chosenChainId: number }
+  | { kind: "wrong-chain"; entry: ProvenEntry; chosenChainId: number; /** proven address of the same asset on the chosen chain, if any */ expected?: ProvenEntry }
   | { kind: "look-alike"; entry: ProvenEntry; prefix: number; suffix: number }
   | { kind: "not-listed"; chosenChainId: number };
 
@@ -48,7 +48,11 @@ export function verdict(input: string, chainId: number, proven: readonly ProvenE
   const same = proven.filter((e) => getAddress(e.address) === a);
   const here = same.find((e) => e.source.chainId === chainId);
   if (here) return { kind: "match", entry: here };
-  if (same[0]) return { kind: "wrong-chain", entry: same[0], chosenChainId: chainId };
+  if (same[0]) {
+    const s0 = same[0];
+    const expected = proven.find((e) => e.source.chainId === chainId && e.source.asset === s0.source.asset && e.source.issuer === s0.source.issuer);
+    return { kind: "wrong-chain", entry: s0, chosenChainId: chainId, ...(expected ? { expected } : {}) };
+  }
   const la = findLookAlike(a, proven.map((e) => e.address));
   if (la) {
     const entry = proven.find((e) => e.address === la.address)!;
