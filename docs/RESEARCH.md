@@ -25,7 +25,7 @@ No product that proves contract addresses from a project's own website with zkTL
 found in these sources (GitHub, web search, Primus builder repos) as of 17 Dec 2026.
 That is "none found", not "first ever".
 
-## Spike: live attestations on Base Sepolia, 17 Dec 2026
+## Spike: live attestations on Base Sepolia, 16 Dec 2026 20:05–20:42 UTC (17 Dec local time)
 
 Script: `spike/attest-source.cjs`. Runs from WSL Ubuntu with the Primus native backend,
 `mpctls`, Network Core SDK 0.1.19, task contract `0xC02234058caEaA9416506eABf6Ef3122fCA939E8`.

@@ -1,0 +1,11 @@
+{
+  "note": "Primus tasks the page reads and re-checks in the browser. Until the registry is deployed this list is the index; each entry is only shown as proven after checkTask passes on the live task.",
+  "proofChainId": 84532,
+  "proofs": [
+    {
+      "sourceId": "circle-usdc-base",
+      "taskId": "0xe17372669d1137a1dda73166465dda3a546e27e507642989cc53297fbce9b26c",
+      "reportTx": "0x2d113b4d20e9d66f541d9a357d47c443367f8902f68ee01381a9894850bf2923"
+    }
+  ]
+}

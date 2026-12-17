@@ -15,10 +15,22 @@ task contract and kept onchain.
 | Live attestation of a keyless JSON source (Gate) | Works: 1 run |
 | Registry contract | Built and tested (24 Foundry tests, 5 against the real Base Sepolia proof); not deployed |
 | Shared checker (`packages/core`) | Built: same checks off chain, look-alike detection; 10 tests |
-| Web "check before you send" page | Not built |
+| Web page "Is this the real token contract?" (`apps/web`) | Built: static site, re-checks each proof live in the browser; five answers (match, wrong network, look-alike, not listed, invalid); not deployed |
 | MetaMask Snap | Not built; install rules not confirmed |
 
 Testnet only. Nothing here is on mainnet.
+
+## Run it
+
+```bash
+pnpm install
+pnpm test                 # checker tests (one reads Base Sepolia; OFFLINE=1 skips it)
+pnpm contracts:test       # Foundry: unit tests + read-only fork tests
+pnpm --filter @trueaddress/web dev   # http://localhost:3100
+```
+
+A match means the token's contract address, as the issuer's page lists it. It is not an
+address to send funds to, and not a statement that a token is safe.
 
 ## Not affiliated
 
