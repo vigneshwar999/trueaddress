@@ -1,6 +1,7 @@
 {
   "name": "trueaddress",
   "private": true,
+  "license": "MIT",
   "description": "Check a crypto address against the project's own website, with a Primus zkTLS proof",
   "packageManager": "pnpm@9.15.0",
   "engines": { "node": ">=20" },

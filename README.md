@@ -32,6 +32,13 @@ pnpm --filter @trueaddress/web dev   # http://localhost:3100
 A match means the token's contract address, as the issuer's page lists it. It is not an
 address to send funds to, and not a statement that a token is safe.
 
+## Licence
+
+MIT, see `LICENSE`. Exceptions: `packages/core/abi/*.json` are copied from Primus's
+`@primuslabs/network-core-sdk` (see `packages/core/abi/README.md`) and are not covered by this licence;
+`contracts/lib/forge-std` is a submodule under its own licence; the snippets of Circle's page in
+`packages/core/sources.json` and the test fixtures are facts about that page, not code of this repo.
+
 ## Not affiliated
 
 Built on the Primus Network (https://primuslabs.xyz). Not made or endorsed by Primus Labs,
