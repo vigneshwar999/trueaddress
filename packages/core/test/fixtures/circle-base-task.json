@@ -1,0 +1,29 @@
+{
+  "chainId": 84532,
+  "taskContract": "0xC02234058caEaA9416506eABf6Ef3122fCA939E8",
+  "taskId": "0xe17372669d1137a1dda73166465dda3a546e27e507642989cc53297fbce9b26c",
+  "taskStatus": 1,
+  "submitter": "0x45B8Ee5158294F9663ecD4716Bb06E05CE5271cd",
+  "submittedAt": 1797451752,
+  "attestor": "0x0DE886e31723e64Aa72e51977B14475fB66a9f72",
+  "request": [
+    {
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "header": "",
+      "method": "GET",
+      "body": ""
+    }
+  ],
+  "responseResolve": [
+    [
+      {
+        "keyName": "usdc_base_row",
+        "parseType": "",
+        "parsePath": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[6]?"
+      }
+    ]
+  ],
+  "data": "{\"usdc_base_row\":\"<tr><td style=\\\"text-align:left\\\">Base</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://basescan.org/token/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></a></td></tr>\"}",
+  "timestamp": 1797451856966,
+  "recipient": "0x45B8Ee5158294F9663ecD4716Bb06E05CE5271cd"
+}

@@ -13,7 +13,8 @@ task contract and kept onchain.
 |---|---|
 | Live attestation of Circle's page (USDC on Base row) on Base Sepolia | Works: 3 tries, 1 pass, 1 XPath error, 1 network error (see `docs/RESEARCH.md`) |
 | Live attestation of a keyless JSON source (Gate) | Works: 1 run |
-| Registry contract | Not built |
+| Registry contract | Built and tested (24 Foundry tests, 5 against the real Base Sepolia proof); not deployed |
+| Shared checker (`packages/core`) | Built: same checks off chain, look-alike detection; 10 tests |
 | Web "check before you send" page | Not built |
 | MetaMask Snap | Not built; install rules not confirmed |
 

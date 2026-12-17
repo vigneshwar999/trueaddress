@@ -1,0 +1,29 @@
+# contracts (Foundry)
+
+`TrueAddressRegistry` records the address an official page was proven to show.
+`record(sourceId, taskId, addressString)` can be called by anyone. It reverts unless all hold:
+
+1. The Primus task status is SUCCESS (1) and the task was submitted by `primusSubmitter`.
+2. One task result's `data` equals the source's pinned template with `addressString` filled in.
+   The template contains the page's own label cell (for example `Base`), so the label is proven.
+3. That result made exactly one GET request, with no body, to the source's exact URL.
+4. It revealed exactly one field, with the pinned key name and parse path (as stored onchain).
+5. The task was not used before, and its attestation is newer than the source's current one.
+
+Set by the owner, not proven: which pages count, display names, and the label → chain id mapping.
+Request headers are stored empty by Primus, so only our own wallet's tasks are accepted.
+
+`check(chainId, address)` returns whether an active source currently lists that address.
+
+## Commands
+
+```bash
+git submodule update --init      # forge-std
+forge test                       # 19 unit tests (mock) + 5 read-only fork tests on Base Sepolia
+forge test --no-match-contract Fork   # offline only
+```
+
+The fork tests read the real 17 Dec 2026 tasks: run 3 (Circle, passes), run 4 (unfinished),
+run 1 (Gate, a different page). They spend nothing.
+
+Not deployed yet.

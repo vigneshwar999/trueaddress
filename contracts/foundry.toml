@@ -1,0 +1,11 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+optimizer = true
+via_ir = true  # needed to ABI-decode Primus' nested TaskInfo struct
+fs_permissions = [{ access = "read", path = "../packages/core" }]
+
+[rpc_endpoints]
+base_sepolia = "https://sepolia.base.org"

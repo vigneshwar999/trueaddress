@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "id": "circle-usdc-base",
+      "issuer": "Circle",
+      "asset": "USDC",
+      "chainLabel": "Base",
+      "chainId": 8453,
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "keyName": "usdc_base_row",
+      "parsePath": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[6]",
+      "parsePathOnchain": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[6]?",
+      "template": [
+        "{\"usdc_base_row\":\"<tr><td style=\\\"text-align:left\\\">Base</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://basescan.org/token/",
+        "\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>",
+        "</code></a></td></tr>\"}"
+      ],
+      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it."
+    }
+  ]
+}
