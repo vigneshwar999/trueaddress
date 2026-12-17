@@ -6,6 +6,31 @@
       "sourceId": "circle-usdc-base",
       "taskId": "0xe17372669d1137a1dda73166465dda3a546e27e507642989cc53297fbce9b26c",
       "reportTx": "0x2d113b4d20e9d66f541d9a357d47c443367f8902f68ee01381a9894850bf2923"
+    },
+    {
+      "sourceId": "circle-usdc-ethereum",
+      "taskId": "0x484c6790c525c893cf15edccffd873c959eb374856e4126b2423045cb189fd05",
+      "reportTx": "0x2cca1464297ddfae5a1c0a191b9a90d4217c4a6e810fab497a12d39d731ad04f"
+    },
+    {
+      "sourceId": "circle-usdc-arbitrum",
+      "taskId": "0x57830996883a12d2624697f26d2da2219ef30f58a138cd759cccf7eb76b15e8a",
+      "reportTx": "0xae96e9e4e4a72ccec7cd9e4f4111d9a6546b0197800c28c2be672bd7e685ca8f"
+    },
+    {
+      "sourceId": "circle-usdc-op",
+      "taskId": "0xb314c7ff64bbbfdbca810b54686507685e6512c17865e2c5f4d73bd8b59d36cf",
+      "reportTx": "0xe2e9338b0f9aae2761e10a42fbe9e3098be8ad1353529cafa9e05bb6fbf35212"
+    },
+    {
+      "sourceId": "circle-usdc-polygon",
+      "taskId": "0x04b85e10d12b23b47971b41c49ca220b81d2a440bc0a45bd7d7a2690eb1e25b3",
+      "reportTx": "0xe6e2f6c181d25997af94dcc35e0ee5daaccad1393448e34451f153acd8b1ed69"
+    },
+    {
+      "sourceId": "circle-usdc-avalanche",
+      "taskId": "0x3fab1c591b63579d13257f6cac385cecfdb4852b5f631ef1be6c613178a17075",
+      "reportTx": "0xa43765fd1f738b77a29b29b8288daae2ca664f554d9e32f5e7e3c8146db6072c"
     }
   ]
 }

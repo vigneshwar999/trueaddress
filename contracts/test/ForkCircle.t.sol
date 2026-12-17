@@ -33,6 +33,43 @@ contract ForkCircleTest is Test {
         );
     }
 
+    /// Every proof in packages/core/proofs.json must be accepted by the registry for its source.
+    function test_recordsEveryListedProof() public {
+        string memory src = vm.readFile("../packages/core/sources.json");
+        string memory pr = vm.readFile("../packages/core/proofs.json");
+        string memory pred = vm.readFile("../packages/core/test/fixtures/predicted-data.json");
+        TrueAddressRegistry r = new TrueAddressRegistry(TASK, SUBMITTER);
+        uint256 nSources = abi.decode(vm.parseJson(src, ".sources[*].id"), (string[])).length;
+        uint256 nProofs = abi.decode(vm.parseJson(pr, ".proofs[*].sourceId"), (string[])).length;
+        for (uint256 i = 0; i < nSources; i++) {
+            string memory k = string.concat(".sources[", vm.toString(i), "]");
+            r.addSource(
+                "Circle",
+                "USDC",
+                vm.parseJsonString(src, string.concat(k, ".chainLabel")),
+                vm.parseJsonUint(src, string.concat(k, ".chainId")),
+                vm.parseJsonString(src, string.concat(k, ".url")),
+                vm.parseJsonString(src, string.concat(k, ".keyName")),
+                vm.parseJsonString(src, string.concat(k, ".parsePathOnchain")),
+                vm.parseJsonStringArray(src, string.concat(k, ".template"))
+            );
+        }
+        for (uint256 j = 0; j < nProofs; j++) {
+            string memory k = string.concat(".proofs[", vm.toString(j), "]");
+            string memory sid = vm.parseJsonString(pr, string.concat(k, ".sourceId"));
+            uint256 idx = type(uint256).max;
+            for (uint256 i = 0; i < nSources; i++) {
+                if (keccak256(bytes(vm.parseJsonString(src, string.concat(".sources[", vm.toString(i), "].id")))) == keccak256(bytes(sid))) idx = i;
+            }
+            assertTrue(idx != type(uint256).max, sid);
+            string memory addrStr = vm.parseJsonString(pred, string.concat("$['", sid, "'].address"));
+            address a = r.record(idx, vm.parseJsonBytes32(pr, string.concat(k, ".taskId")), addrStr);
+            (bool found, uint256 got,) = r.check(vm.parseJsonUint(src, string.concat(".sources[", vm.toString(idx), "].chainId")), a);
+            assertTrue(found, sid);
+            assertEq(got, idx);
+        }
+    }
+
     function test_interfaceDecodesLiveTask() public view {
         IPrimusNetworkTask.TaskInfo memory info = TASK.queryTask(PASSED);
         assertEq(info.taskStatus, 1);
