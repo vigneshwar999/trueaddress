@@ -12,5 +12,31 @@
     "optimizer": true,
     "viaIR": true
   },
-  "deployedAt": "2026-12-17T12:24:06.552Z"
+  "deployedAt": "2026-12-17T12:24:06.552Z",
+  "records": [
+    {
+      "sourceId": "circle-usdc-base",
+      "tx": "0xab9f8a181ec9929eba17bcdace4b5713d2f4a260e7197fa8fdcd7b5a414969d2"
+    },
+    {
+      "sourceId": "circle-usdc-ethereum",
+      "tx": "0x391a0b3f1cda9da1f3672e50b38ac75cfe985fd406a5a5eb520c810c8ebba809"
+    },
+    {
+      "sourceId": "circle-usdc-arbitrum",
+      "tx": "0xa29c68ff7af0033aa3f895f8e574748f88cd7cf918d00a7ca27b81d1f561a438"
+    },
+    {
+      "sourceId": "circle-usdc-op",
+      "tx": "0xb7fbfa7e3f008442d4fd6ef88b7035c07c63f1d220a4e0ea28c43bc10b64950c"
+    },
+    {
+      "sourceId": "circle-usdc-polygon",
+      "tx": "0x044132384445cee198b31fbd729e1755283447e9bb1ea162a99a97d206eca89c"
+    },
+    {
+      "sourceId": "circle-usdc-avalanche",
+      "tx": "0xc6af64454dbc5d7e699198a5e19327ea049962ce82c3f12ab6f1a2428cec715d"
+    }
+  ]
 }

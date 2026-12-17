@@ -168,3 +168,11 @@ balance before and after each transaction. Remaining work (1 source, 6 records) 
 
 Project spend so far: about 0.0078 test ETH (9 attestation runs about 0.000107, deploy 0.00766).
 
+**Setup finished, 17 Dec 2026 12:34 UTC**, after the wallet was topped up to 0.1005 test ETH.
+The fixed script added the Avalanche source and recorded all six proofs: 7 transactions, all at
+0.006 gwei, **0.000016 test ETH** in total (estimate 0.000022, real-spend cap 0.0002). Record
+transactions used about 336–340k gas each. `packages/core/test/registry.live.test.ts` reads the
+deployed registry: owner, submitter and Primus task address as expected; all six sources equal
+`sources.json`; all six addresses found with the right task ids; a look-alike and a wrong chain id
+not found; deployed code equals the build (immutable slots checked, then masked).
+
