@@ -1,0 +1,26 @@
+{
+  "circle-usdc-base": {
+    "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "data": "{\"usdc_base_row\":\"<tr><td style=\\\"text-align:left\\\">Base</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://basescan.org/token/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></a></td></tr>\"}"
+  },
+  "circle-usdc-ethereum": {
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "data": "{\"usdc_ethereum_row\":\"<tr><td style=\\\"text-align:left\\\">Ethereum</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://etherscan.io/token/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</code></a></td></tr>\"}"
+  },
+  "circle-usdc-arbitrum": {
+    "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+    "data": "{\"usdc_arbitrum_row\":\"<tr><td style=\\\"text-align:left\\\">Arbitrum</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://arbiscan.io/token/0xaf88d065e77c8cC2239327C5EDb3A432268e5831\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>0xaf88d065e77c8cC2239327C5EDb3A432268e5831</code></a></td></tr>\"}"
+  },
+  "circle-usdc-op": {
+    "address": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+    "data": "{\"usdc_op_row\":\"<tr><td style=\\\"text-align:left\\\">OP Mainnet</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://optimistic.etherscan.io/token/0x0b2c639c533813f4aa9d7837caf62653d097ff85\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85</code></a></td></tr>\"}"
+  },
+  "circle-usdc-polygon": {
+    "address": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+    "data": "{\"usdc_polygon_row\":\"<tr><td style=\\\"text-align:left\\\">Polygon PoS</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://polygonscan.com/token/0x3c499c542cef5e3811e1192ce70d8cc03d5c3359\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359</code></a></td></tr>\"}"
+  },
+  "circle-usdc-avalanche": {
+    "address": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+    "data": "{\"usdc_avalanche_row\":\"<tr><td style=\\\"text-align:left\\\">Avalanche C-Chain</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://snowtrace.io/token/0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E</code></a></td></tr>\"}"
+  }
+}

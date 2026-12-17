@@ -94,6 +94,21 @@ const FEE_ABI = [
 ];
 const TASK_ABI_VERIFY = require("../packages/core/abi/taskAbi.json");
 
+// Any id from packages/core/sources.json also works as a case. The real data must then equal
+// the prediction in test/fixtures/predicted-data.json byte for byte.
+const SOURCES = require("../packages/core/sources.json").sources;
+const PREDICTED = require("../packages/core/test/fixtures/predicted-data.json");
+for (const s of SOURCES) {
+  if (CASES[s.id]) continue;
+  CASES[s.id] = {
+    request: { url: s.url, method: "GET", header: {}, body: "" },
+    resolves: [{ keyName: s.keyName, parseType: "html", parsePath: s.parsePath }],
+    expect: PREDICTED[s.id].address,
+    expectFirstCell: s.chainLabel,
+    expectData: PREDICTED[s.id].data,
+  };
+}
+
 async function main() {
   const c = CASES[which];
   if (!c) throw new Error(`unknown case ${which}`);
@@ -137,6 +152,12 @@ async function main() {
     console.log(`[spike] first cell = ${m ? JSON.stringify(m[1]) : "<none>"}, exactly "${c.expectFirstCell}": ${labelOk}`);
   }
 
+  let predictedOk = true;
+  if (c.expectData) {
+    predictedOk = first.attestation.data === c.expectData;
+    console.log(`[spike] data equals prediction byte for byte: ${predictedOk}`);
+  }
+
   // Verification 1: SDK polls the task contract for the result and checks it.
   const results = await primus.verifyAndPollTaskResult({ taskId: task.taskId, reportTxHash: first.reportTxHash, timeoutMs: 120000 });
   const onchain = results.find((r) => r.attestor.toLowerCase() === first.attestor.toLowerCase());
@@ -157,7 +178,8 @@ async function main() {
 
   const after = await wallet.getBalance();
   console.log(`[spike] spent ${ethers.utils.formatEther(before.sub(after))} ETH, total ${Date.now() - t0} ms`);
-  console.log(`[spike] RESULT ${hasExpected && labelOk && sameData && viewOk ? "PASS" : "FAIL"}`);
+  console.log(`[spike] JSON ${JSON.stringify({ case: which, taskId: task.taskId, reportTx: first.reportTxHash, attestor: first.attestor, timestamp: Number(first.attestation.timestamp) })}`);
+  console.log(`[spike] RESULT ${hasExpected && labelOk && predictedOk && sameData && viewOk ? "PASS" : "FAIL"}`);
 }
 
 main().then(

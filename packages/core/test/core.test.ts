@@ -73,3 +73,31 @@ describe("findLookAlike", () => {
     expect(findLookAlike("hello", [USDC])).toBeNull();
   });
 });
+
+import predicted from "./fixtures/predicted-data.json";
+
+describe("all Circle sources (predicted data, from the SDK parser on the saved page)", () => {
+  const P = predicted as Record<string, { address: string; data: string }>;
+  it("has a prediction for every source", () => {
+    expect(Object.keys(P).sort()).toEqual(SOURCES.map((s) => s.id).sort());
+  });
+  for (const s of SOURCES) {
+    it(`${s.id}: template rebuilds the data and reads the address back`, () => {
+      const p = P[s.id]!;
+      expect(expectedData(s, p.address)).toBe(p.data);
+      expect(extractAddress(s, p.data)).toBe(p.address);
+      expect(p.data).toContain(`>${s.chainLabel}</td>`);
+    });
+  }
+  it("mixed-case rows keep the lowercase link copy fixed", () => {
+    const eth = sourceById("circle-usdc-ethereum");
+    const p = P[eth.id]!;
+    expect(eth.template.length).toBe(2);
+    expect(eth.template.join("")).toContain(p.address.toLowerCase());
+    // A proof where the link copy changed must not be accepted.
+    expect(extractAddress(eth, p.data.replace(p.address.toLowerCase(), "0x" + "1".repeat(40)))).toBeNull();
+  });
+  it("chain ids are unique per source", () => {
+    expect(new Set(SOURCES.map((s) => s.chainId)).size).toBe(SOURCES.length);
+  });
+});

@@ -15,7 +15,89 @@
         "\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>",
         "</code></a></td></tr>\"}"
       ],
-      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it."
+      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it in the <code> cell."
+    },
+    {
+      "id": "circle-usdc-ethereum",
+      "issuer": "Circle",
+      "asset": "USDC",
+      "chainLabel": "Ethereum",
+      "chainId": 1,
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "keyName": "usdc_ethereum_row",
+      "parsePath": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[11]",
+      "parsePathOnchain": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[11]?",
+      "template": [
+        "{\"usdc_ethereum_row\":\"<tr><td style=\\\"text-align:left\\\">Ethereum</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://etherscan.io/token/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>",
+        "</code></a></td></tr>\"}"
+      ],
+      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it in the <code> cell."
+    },
+    {
+      "id": "circle-usdc-arbitrum",
+      "issuer": "Circle",
+      "asset": "USDC",
+      "chainLabel": "Arbitrum",
+      "chainId": 42161,
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "keyName": "usdc_arbitrum_row",
+      "parsePath": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[3]",
+      "parsePathOnchain": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[3]?",
+      "template": [
+        "{\"usdc_arbitrum_row\":\"<tr><td style=\\\"text-align:left\\\">Arbitrum</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://arbiscan.io/token/",
+        "\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>",
+        "</code></a></td></tr>\"}"
+      ],
+      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it in the <code> cell."
+    },
+    {
+      "id": "circle-usdc-op",
+      "issuer": "Circle",
+      "asset": "USDC",
+      "chainLabel": "OP Mainnet",
+      "chainId": 10,
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "keyName": "usdc_op_row",
+      "parsePath": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[21]",
+      "parsePathOnchain": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[21]?",
+      "template": [
+        "{\"usdc_op_row\":\"<tr><td style=\\\"text-align:left\\\">OP Mainnet</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://optimistic.etherscan.io/token/0x0b2c639c533813f4aa9d7837caf62653d097ff85\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>",
+        "</code></a></td></tr>\"}"
+      ],
+      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it in the <code> cell."
+    },
+    {
+      "id": "circle-usdc-polygon",
+      "issuer": "Circle",
+      "asset": "USDC",
+      "chainLabel": "Polygon PoS",
+      "chainId": 137,
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "keyName": "usdc_polygon_row",
+      "parsePath": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[26]",
+      "parsePathOnchain": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[26]?",
+      "template": [
+        "{\"usdc_polygon_row\":\"<tr><td style=\\\"text-align:left\\\">Polygon PoS</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://polygonscan.com/token/0x3c499c542cef5e3811e1192ce70d8cc03d5c3359\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>",
+        "</code></a></td></tr>\"}"
+      ],
+      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it in the <code> cell."
+    },
+    {
+      "id": "circle-usdc-avalanche",
+      "issuer": "Circle",
+      "asset": "USDC",
+      "chainLabel": "Avalanche C-Chain",
+      "chainId": 43114,
+      "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+      "keyName": "usdc_avalanche_row",
+      "parsePath": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[5]",
+      "parsePathOnchain": "//*[@id='content']/div[2]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[5]?",
+      "template": [
+        "{\"usdc_avalanche_row\":\"<tr><td style=\\\"text-align:left\\\">Avalanche C-Chain</td><td data-numeric=\\\"true\\\" style=\\\"text-align:left\\\"><a href=\\\"https://snowtrace.io/token/",
+        "\\\" class=\\\"link\\\" target=\\\"_blank\\\" rel=\\\"noreferrer\\\"><code>",
+        "</code></a></td></tr>\"}"
+      ],
+      "note": "attestation.data must equal template.join(address). The address string is exactly as the page shows it in the <code> cell."
     }
   ]
 }

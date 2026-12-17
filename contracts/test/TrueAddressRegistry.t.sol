@@ -200,6 +200,32 @@ contract TrueAddressRegistryTest is Test {
         reg.parseAddress("0x0000000000000000000000000000000000000000");
     }
 
+    function test_mixedCaseRowEthereum() public {
+        // Ethereum's row has the address lowercase in the link and checksummed in <code>.
+        string memory src = vm.readFile("../packages/core/sources.json");
+        string memory pred = vm.readFile("../packages/core/test/fixtures/predicted-data.json");
+        string memory ethData = vm.parseJsonString(pred, "$['circle-usdc-ethereum'].data");
+        string memory ethAddr = vm.parseJsonString(pred, "$['circle-usdc-ethereum'].address");
+        uint256 id = reg.addSource(
+            "Circle", "USDC", "Ethereum", 1, url,
+            vm.parseJsonString(src, ".sources[1].keyName"),
+            vm.parseJsonString(src, ".sources[1].parsePathOnchain"),
+            vm.parseJsonStringArray(src, ".sources[1].template")
+        );
+        MockPrimusTask.Fake memory f = _good(ethData, 1000);
+        f.keyName = vm.parseJsonString(src, ".sources[1].keyName");
+        f.parsePath = vm.parseJsonString(src, ".sources[1].parsePathOnchain");
+        primus.set("e1", f);
+        assertEq(reg.expectedData(id, ethAddr), ethData);
+        reg.record(id, "e1", ethAddr);
+        (bool found, uint256 sid,) = reg.check(1, 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48);
+        assertTrue(found);
+        assertEq(sid, id);
+        // Same address is not proven for Base.
+        (found,,) = reg.check(8453, 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48);
+        assertFalse(found);
+    }
+
     function testFuzz_onlyExactAddressMatches(address a) public {
         vm.assume(a != USDC_ADDR && a != address(0));
         primus.set("t1", _good(realData, 1000));
