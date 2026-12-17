@@ -5,8 +5,8 @@ issuer's own website, with a [Primus](https://primuslabs.xyz) zkTLS proof anyone
 
 ## The problem
 
-Fake tokens copy a real token's name and symbol, and address-poisoning attacks plant look-alike
-addresses that share the first and last characters of a real one. To check an address today you
+Fake tokens copy a real token's name and symbol, and look-alike addresses copy the first and
+last characters of a real one, so a quick glance passes. To check an address today you
 trust someone's list: a token list, an explorer label, a scam database. The issuer's own website
 is the real source, but a smart contract or a wallet can't read a website, and a screenshot proves
 nothing.
@@ -25,7 +25,7 @@ nothing.
    same checks before it gives one of five answers:
    - **Matches** the issuer's page (with the proof's age)
    - **Right token, wrong network**, showing the proven address for the network you picked
-   - **Looks like** a proven address but is different (the address-poisoning case)
+   - **Looks like** a proven token contract but is different (same first and last characters)
    - **Not in our list** (which does not mean fake)
    - **Not a valid address**, including a wrong checksum
 
@@ -48,8 +48,8 @@ The addresses are mainnet token addresses; the proofs and the registry are on a 
   the proof.
 - A match trusts the Primus attestor that made the proof, the Primus task contract, and the
   public RPC the page reads through. The page does not re-check the attestor's signature itself.
-- Only proofs submitted by our wallet are accepted, because the task contract stores request
-  headers empty and cannot show what a stranger sent. The registry owner is a hot testnet key.
+- Only proofs submitted by our wallet are accepted, because request headers read back empty from
+  the task contract on every task we checked, so it cannot show what a stranger sent. The registry owner is a hot testnet key.
 
 ## Repository
 
