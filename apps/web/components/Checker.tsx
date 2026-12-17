@@ -34,17 +34,17 @@ export function Checker() {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-card p-5 shadow-sm sm:p-6">
+      <form onSubmit={onSubmit} className="border border-ink bg-card p-5 outline outline-1 outline-offset-4 outline-ink sm:p-7">
         <div className="grid gap-4 sm:grid-cols-[190px_1fr]">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-muted">Network</span>
+            <span className="smallcaps mb-1.5 block text-[15px] text-muted">Network</span>
             <select
               value={chainId}
               onChange={(e) => {
                 setChainId(Number(e.target.value));
                 setResult(null);
               }}
-              className="h-12 w-full rounded-xl border border-line bg-white px-3 text-base focus:outline-2 focus:outline-accent"
+              className="h-12 w-full border border-line bg-white px-3 text-base focus:outline-2 focus:outline-offset-2 focus:outline-ink"
             >
               {CHAINS.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -54,7 +54,7 @@ export function Checker() {
             </select>
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-muted">Token contract address</span>
+            <span className="smallcaps mb-1.5 block text-[15px] text-muted">Token contract address</span>
             <input
               value={input}
               onChange={(e) => {
@@ -64,7 +64,7 @@ export function Checker() {
               placeholder="0x…"
               spellCheck={false}
               autoComplete="off"
-              className="addr h-12 w-full rounded-xl border border-line bg-white px-3 text-[15px] focus:outline-2 focus:outline-accent"
+              className="addr h-12 w-full border border-line bg-white px-3 text-[15px] focus:outline-2 focus:outline-offset-2 focus:outline-ink"
             />
           </label>
         </div>
@@ -72,7 +72,7 @@ export function Checker() {
           <button
             type="submit"
             disabled={!canCheck || input.trim() === ""}
-            className="h-11 rounded-xl bg-ink px-6 font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-40"
+            className="h-12 bg-ink px-7 font-serif text-base font-semibold text-paper transition hover:bg-black focus:outline-2 focus:outline-offset-2 focus:outline-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             Check address
           </button>
@@ -97,7 +97,8 @@ function ProofStatus({ load }: { load: Load }) {
     );
   const { proven, failed } = load.result;
   return (
-    <span className="text-sm text-muted">
+    <span className="flex items-center gap-2 text-sm text-muted">
+      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-good" />
       {proven.length} of {proven.length + failed.length} proof{proven.length + failed.length === 1 ? "" : "s"} re-checked live
       on Base Sepolia just now.
     </span>
@@ -123,8 +124,9 @@ function ResultCard({ v, input }: { v: Verdict; input: string }) {
             showed this address in the &ldquo;{v.entry.source.chainLabel}&rdquo; row when it was proven,{" "}
             <strong>{age(v.entry.attestedAtMs)}</strong> ({utc(v.entry.attestedAtMs)}).
           </p>
+          <p className="addr border border-dashed border-line bg-white px-3 py-2.5 text-sm">{v.entry.address}</p>
           <ProofLinks e={v.entry} />
-          <p className="mt-3 rounded-lg bg-white/70 p-3 text-sm">
+          <p className="mt-3 border border-dashed border-line bg-white p-3 text-sm">
             This is the <strong>token contract</strong>. Use it to add the token, or to check a swap or an approval. It is not an
             address to send money to.
           </p>
@@ -138,7 +140,7 @@ function ResultCard({ v, input }: { v: Verdict; input: string }) {
             {chainName(v.chosenChainId)}. Check which network you are on.
           </p>
           {v.expected && (
-            <p className="rounded-lg bg-white/70 p-3 text-sm">
+            <p className="border border-dashed border-line bg-white p-3 text-sm">
               {v.expected.source.issuer}&apos;s page lists {v.expected.source.asset} on {chainName(v.chosenChainId)} as{" "}
               <span className="addr font-medium">{v.expected.address}</span> (proven {age(v.expected.attestedAtMs)}).
             </p>
@@ -153,7 +155,7 @@ function ResultCard({ v, input }: { v: Verdict; input: string }) {
             The first {v.prefix} and last {v.suffix} characters match {v.entry.source.issuer}&apos;s address, the middle does not.
             Copy-cat addresses like this are a common trick. Do not use it as {v.entry.source.asset}.
           </p>
-          <div className="mt-3 space-y-1.5 rounded-lg bg-white/70 p-3 text-sm">
+          <div className="mt-3 space-y-1.5 border border-dashed border-line bg-white p-3 text-left text-sm">
             <Diff label="You entered" value={input} other={v.entry.address} />
             <Diff label={`${v.entry.source.issuer}'s page`} value={v.entry.address} other={input} />
           </div>
@@ -173,23 +175,35 @@ function ResultCard({ v, input }: { v: Verdict; input: string }) {
 }
 
 const TONES = {
-  good: "border-good/30 bg-good-bg text-ink [&_.icon]:bg-good",
-  warn: "border-warn/30 bg-warn-bg text-ink [&_.icon]:bg-warn",
-  bad: "border-bad/30 bg-bad-bg text-ink [&_.icon]:bg-bad",
-  neutral: "border-line bg-card text-ink [&_.icon]:bg-muted",
+  good: { box: "border-good/40", seal: "bg-good-bg text-good", title: "text-good" },
+  warn: { box: "border-warn/40", seal: "bg-warn-bg text-warn", title: "text-warn" },
+  bad: { box: "border-bad/40", seal: "bg-bad-bg text-bad", title: "text-bad" },
+  neutral: { box: "border-line", seal: "", title: "text-ink" },
 } as const;
 
+/** Verdicts with a proof behind them read as a certificate with a seal; neutral answers stay plain. */
 function Card({ tone, icon, title, children }: { tone: keyof typeof TONES; icon: string; title: string; children: React.ReactNode }) {
-  return (
-    <section role="status" aria-live="polite" className={`rounded-2xl border p-5 sm:p-6 ${TONES[tone]}`}>
-      <div className="flex items-start gap-3">
-        <span aria-hidden className="icon mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold text-white">
-          {icon}
-        </span>
+  const t = TONES[tone];
+  if (tone === "neutral")
+    return (
+      <section role="status" aria-live="polite" className={`frame border bg-card p-6 sm:p-8 ${t.box}`}>
         <div className="min-w-0 space-y-2 leading-relaxed">
-          <h2 className="text-lg font-semibold leading-snug">{title}</h2>
+          <h2 className="font-serif text-xl font-semibold leading-snug">
+            <span aria-hidden className="mr-2 text-muted">{icon}</span>
+            {title}
+          </h2>
           {children}
         </div>
+      </section>
+    );
+  return (
+    <section role="status" aria-live="polite" className={`frame border bg-card px-6 py-8 text-center sm:px-10 ${t.box}`}>
+      <span aria-hidden className={`seal mx-auto grid h-14 w-14 place-items-center rounded-full font-serif text-2xl ${t.seal}`}>
+        {icon}
+      </span>
+      <div className="mx-auto mt-4 min-w-0 max-w-2xl space-y-3 leading-relaxed">
+        <h2 className={`font-serif text-[22px] font-semibold leading-snug sm:text-2xl ${t.title}`}>{title}</h2>
+        {children}
       </div>
     </section>
   );
@@ -216,7 +230,7 @@ function Diff({ label, value, other }: { label: string; value: string; other: st
       <span className="text-muted">{label}</span>
       <span className="addr">
         {value.split("").map((ch, i) => (
-          <span key={i} className={a[i] === b[i] ? "" : "rounded-sm bg-bad/15 font-semibold text-bad"}>
+          <span key={i} className={a[i] === b[i] ? "" : "font-bold text-bad underline decoration-wavy decoration-1 underline-offset-2"}>
             {ch}
           </span>
         ))}
@@ -227,12 +241,12 @@ function Diff({ label, value, other }: { label: string; value: string; other: st
 
 function Coverage({ load }: { load: Load }) {
   return (
-    <section className="rounded-2xl border border-line bg-card p-5 sm:p-6">
-      <h2 className="text-lg font-semibold">What we cover so far</h2>
+    <section className="frame border border-line bg-card p-6 sm:p-8">
+      <h2 className="font-serif text-xl font-semibold">What we cover so far</h2>
       <p className="mt-1 text-sm text-muted">Each row is shown only after its proof passes every check in your browser.</p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="text-muted">
+          <thead className="smallcaps text-muted">
             <tr className="border-b border-line">
               <th className="py-2 pr-3 font-medium">Token</th>
               <th className="py-2 pr-3 font-medium">Network</th>

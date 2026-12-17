@@ -1,23 +1,32 @@
 @import "tailwindcss";
 
-/* TrueAddress palette: paper and ink, one blue accent. Status colours are reserved for verdicts. */
+/* TrueAddress "Certificate" palette: navy ink on cream, a dark gold for small ornaments only.
+   Status colours (good / warn / bad) are reserved for verdicts. */
 @theme {
-  --color-paper: #F4F3EF;
-  --color-card: #FFFFFF;
-  --color-ink: #121417;
-  --color-muted: #5B616B;
-  --color-line: #DEDCD5;
-  --color-accent: #1F4FD1;
-  --color-good: #146C43;
-  --color-good-bg: #E7F4EC;
+  --color-paper: #F3EEE3;
+  --color-card: #FBF8F1;
+  --color-ink: #1B2A4A;
+  --color-muted: #45506A;
+  --color-line: #B9AF98;
+  --color-rule: #D8CFBA;
+  --color-accent: #1B2A4A;
+  --color-gold: #73591F;
+  --color-good: #1E6B45;
+  --color-good-bg: #E4EFE5;
   --color-warn: #9A4A00;
-  --color-warn-bg: #FFF2E0;
-  --color-bad: #B3261E;
-  --color-bad-bg: #FCE9E7;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --color-warn-bg: #F8E9D6;
+  --color-bad: #A3241C;
+  --color-bad-bg: #F6E2DF;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html { background: var(--color-paper); color: var(--color-ink); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .addr { font-family: var(--font-mono); word-break: break-all; }
+.smallcaps { font-variant: small-caps; letter-spacing: 0.08em; }
+/* Double frame: an outer border plus an inner hairline that never blocks clicks. */
+.frame { position: relative; }
+.frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid var(--color-rule); pointer-events: none; }
+.seal { border: 3px double currentColor; }
