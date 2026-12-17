@@ -177,3 +177,10 @@ deployed registry: owner, submitter and Primus task address as expected; all six
 `sources.json`; all six addresses found with the right task ids; a look-alike and a wrong chain id
 not found; deployed code equals the build (immutable slots checked, then masked).
 
+**Source verified on Blockscout, 17 Dec 2026**: full match (`is_fully_verified: true`), solc
+v0.8.24+commit.e11b9ed9, optimizer 200 runs, via IR, cancun, constructor args the Primus task
+contract and our submitter. Submitted with `forge verify-contract --verifier blockscout`; the
+payload held only `src/TrueAddressRegistry.sol` and `src/IPrimusNetworkTask.sol`. Basescan still
+shows it unverified (it needs an account key; not done). Blockscout reports licence "none"
+although the files carry an `SPDX-License-Identifier: MIT` header; the repo has no LICENSE file.
+

@@ -13,7 +13,7 @@ task contract and kept onchain.
 |---|---|
 | Live attestations of Circle's USDC page on Base Sepolia | 6 rows proven: Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS, Avalanche C-Chain (see `docs/RESEARCH.md`) |
 | Live attestation of a keyless JSON source (Gate) | Works: 1 run |
-| Registry contract | Built and tested (26 Foundry tests: 20 unit, 6 fork tests). Deployed on Base Sepolia at `0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477` with all 6 sources and 6 proofs recorded; checked by a live read-only test. Owner is a hot testnet key. Source not yet verified on an explorer |
+| Registry contract | Built and tested (26 Foundry tests: 20 unit, 6 fork tests). Deployed on Base Sepolia at `0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477` with all 6 sources and 6 proofs recorded; checked by a live read-only test. Owner is a hot testnet key. Source verified on [Blockscout](https://base-sepolia.blockscout.com/address/0x158c5bf9113e0bb065f9cc78177a4bea51dd4477) (full match) |
 | Shared checker (`packages/core`) | Built: same checks off chain, look-alike detection, verdicts; 32 tests (5 read Base Sepolia; `OFFLINE=1` skips them) |
 | Web page "Is this the real token contract?" (`apps/web`) | Built: static site, re-checks each proof live in the browser; five answers (match, wrong network, look-alike, not listed, invalid); not deployed |
 | MetaMask Snap | Not built; install rules not confirmed |
