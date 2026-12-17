@@ -1,5 +1,7 @@
 # TrueAddress
 
+**Live: https://trueaddress-web.vercel.app** (Base Sepolia testnet)
+
 **Is this the real token contract?** TrueAddress checks a token contract address against the
 issuer's own website, with a [Primus](https://primuslabs.xyz) zkTLS proof anyone can re-check.
 
@@ -35,7 +37,7 @@ nothing.
 |---|---|
 | Proven addresses | USDC on Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS and Avalanche C-Chain, from Circle's page. Proofs made 16 Dec 20:10 UTC and 17 Dec 11:47–12:06 UTC |
 | Registry | [`0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477`](https://base-sepolia.blockscout.com/address/0x158c5bf9113e0bb065f9cc78177a4bea51dd4477), source verified on Blockscout (full match), all six proofs recorded |
-| Web page | `apps/web`, a static site with no server and no keys |
+| Web page | [trueaddress-web.vercel.app](https://trueaddress-web.vercel.app): `apps/web`, a static site with no server and no keys |
 
 The addresses are mainnet token addresses; the proofs and the registry are on a test network.
 
