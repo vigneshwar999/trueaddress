@@ -1,19 +1,29 @@
 # TrueAddress
 
-**Live: https://trueaddress-web.vercel.app** (Base Sepolia testnet)
+**Is this the real token contract?** Paste an address and check it against the issuer's own website, with a [Primus](https://primuslabs.xyz) zkTLS proof anyone can check again.
 
-**Is this the real token contract?** TrueAddress checks a token contract address against the
-issuer's own website, with a [Primus](https://primuslabs.xyz) zkTLS proof anyone can re-check.
+**[Open the live site](https://trueaddress-web.vercel.app)** · Free, no wallet connection. Runs on the Base Sepolia test network.
 
-## The problem
+![TrueAddress: a USDC address that matches Circle's own page](docs/images/1-cover.png)
 
-Fake tokens copy a real token's name and symbol, and look-alike addresses copy the first and
-last characters of a real one, so a quick glance passes. To check an address today you
-trust someone's list: a token list, an explorer label, a scam database. The issuer's own website
-is the real source, but a smart contract or a wallet can't read a website, and a screenshot proves
-nothing.
+## Why it is needed
 
-## What TrueAddress does
+Fake tokens copy a real token's name, and copycat addresses copy the first and last characters of a real one. Today you trust someone's list. The issuer's own website is the real source, but a wallet or a contract can't read a website, and a screenshot proves nothing.
+
+![A copycat address with one character changed, and the warning it gets](docs/images/2-lookalike.png)
+
+## What it tells you
+
+![The five answers: matches, wrong network, looks like it, not in our list, not an address](docs/images/3-answers.png)
+
+A match means the issuer's page showed this address for that network when it was proven. It does **not** mean a token is safe, and a token contract is not an address to send money to.
+
+## How it works
+
+![Prove the page, keep it on chain, check it again](docs/images/4-how-it-works.png)
+
+<details>
+<summary><b>The three steps in detail</b></summary>
 
 1. **Prove the page.** A Primus attestor fetches the issuer's page over TLS (for example Circle's
    [USDC address page](https://developers.circle.com/stablecoins/usdc-contract-addresses)) and
@@ -31,17 +41,10 @@ nothing.
    - **Not in our list** (which does not mean fake)
    - **Not a valid address**, including a wrong checksum
 
-## What is live (Base Sepolia, testnet)
+</details>
 
-| | |
-|---|---|
-| Proven addresses | USDC on Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS and Avalanche C-Chain, from Circle's page. Proofs made 16 Dec 20:10 UTC and 17 Dec 11:47–12:06 UTC |
-| Registry | [`0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477`](https://base-sepolia.blockscout.com/address/0x158c5bf9113e0bb065f9cc78177a4bea51dd4477), source verified on Blockscout (full match), all six proofs recorded |
-| Web page | [trueaddress-web.vercel.app](https://trueaddress-web.vercel.app): `apps/web`, a static site with no server and no keys |
-
-The addresses are mainnet token addresses; the proofs and the registry are on a test network.
-
-## What a match does and does not mean
+<details>
+<summary><b>What a match does and does not mean</b></summary>
 
 - It means the issuer's page showed this address for that network at the time shown. Pages
   change; nothing refreshes the proofs yet, so check the age.
@@ -53,16 +56,29 @@ The addresses are mainnet token addresses; the proofs and the registry are on a 
 - Only proofs submitted by our wallet are accepted, because request headers read back empty from
   the task contract on every task we checked, so it cannot show what a stranger sent. The registry owner is a hot testnet key.
 
-## Repository
+</details>
 
-| Path | What |
+## What is live
+
+| | |
 |---|---|
-| `contracts/` | `TrueAddressRegistry` (Foundry): 20 unit tests, 6 read-only fork tests on the real proofs. Deployment record in `contracts/deployments/` |
-| `packages/core/` | Shared checker: sources, the same proof checks off chain, look-alike detection, verdicts. 32 tests, 5 of which read Base Sepolia |
-| `apps/web/` | The web page (Next.js static export) |
-| `spike/` | Scripts that made the live attestations, generated the sources and deployed the registry |
+| Proven addresses | USDC on Base, Ethereum, Arbitrum, OP Mainnet, Polygon PoS and Avalanche C-Chain, from Circle's page. Proofs made 16 Dec 20:10 UTC and 17 Dec 11:47–12:06 UTC |
+| Registry | [`0x158c5bF9113e0bb065f9Cc78177a4bEA51dD4477`](https://base-sepolia.blockscout.com/address/0x158c5bf9113e0bb065f9cc78177a4bea51dd4477), source verified on Blockscout (full match), all six proofs recorded |
+| Web page | [trueaddress-web.vercel.app](https://trueaddress-web.vercel.app): `apps/web`, a static site with no server and no keys |
+
+The addresses are mainnet token addresses; the proofs and the registry are on a test network.
+
+## What is where
+
+| Folder | What is inside |
+|---|---|
+| `apps/web/` | The website (Next.js, a static site with no server and no keys) |
+| `packages/core/` | The checks: sources, proof checks, look-alike detection and the five answers. 32 tests, 5 of which read Base Sepolia |
+| `contracts/` | `TrueAddressRegistry`, which keeps the proven addresses on chain. 20 unit tests and 6 read-only tests on the real proofs |
+| `spike/` | The scripts that made the proofs and deployed the registry |
 | `docs/RESEARCH.md` | Every live run, pass or fail, with task ids and costs |
 | `docs/BUILD_LOG.md` | Feedback on the Primus SDK and docs found while building |
+| `docs/images/` | The pictures on this page |
 
 ## Run it
 
@@ -80,7 +96,8 @@ pnpm --filter @trueaddress/web dev   # http://localhost:3100
 - Showing the registry on the web page as a second check (the page reads the Primus proofs directly).
 - A wallet plugin (MetaMask Snap). Whether ordinary MetaMask users can install a new Snap is not confirmed.
 
-## Licence
+<details>
+<summary><b>Licence</b></summary>
 
 MIT, see `LICENSE`. Exceptions: `packages/core/abi/*.json` are copied from Primus's
 `@primuslabs/network-core-sdk` (see `packages/core/abi/README.md`) and are not covered by this
@@ -88,7 +105,9 @@ licence; `contracts/lib/forge-std` is a submodule under its own licence; the sni
 page in `packages/core/sources.json` and the test fixtures are facts about that page, not code of
 this repo.
 
-## Not affiliated
+</details>
+
+---
 
 Built on the Primus Network. Not made or endorsed by Primus Labs, Circle, or any issuer whose
 page is proven.
